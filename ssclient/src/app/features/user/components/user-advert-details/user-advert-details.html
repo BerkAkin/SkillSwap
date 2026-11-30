@@ -74,19 +74,24 @@
         </div>
 
         <div class="info-bar">
-            <div class="col-span-4 col-def">
+            <div class="col-span-3 col-def">
                 <p class="text-gray-700  font-semibold">
                     Skill
                 </p>
             </div>
-            <div class="col-span-4 col-def">
+            <div class="col-span-3 col-def">
                 <p class="text-gray-700  font-semibold">
                     User
                 </p>
             </div>
-            <div class="col-span-4 col-def">
+            <div class="col-span-3 col-def">
                 <p class="text-gray-700  font-semibold">
                     Status
+                </p>
+            </div>
+            <div class="col-span-3 col-def">
+                <p class="text-gray-700  font-semibold">
+                    Decision
                 </p>
             </div>
         </div>
@@ -98,22 +103,33 @@
             @for (offer of response.offers.data; track offer.id) {
             <div class="line-wrapper" (click)="this.getMessages(offer.id)">
 
-                <div class="col-span-4 col-def">
+                <div class="col-span-3 col-def">
                     <p class="text-sm text-gray-700 ">
                         {{ offer.offer_skill.name }}
                     </p>
                 </div>
 
-                <div class="col-span-4 col-def">
+                <div class="col-span-3 col-def">
                     <p class="text-sm text-gray-700 ">
                         {{ offer.offer_user.username }}
                     </p>
                 </div>
 
-                <div class="col-span-4 col-def">
+                <div class="col-span-3 col-def">
                     <p class="text-sm text-gray-700 ">
                         {{ offer.status }}
                     </p>
+                </div>
+                <div class="col-span-3 flex justify-center space-x-1 items-center">
+                    @if(offer.status==='pending'){
+                    <app-clickable-component
+                        [properties]="{type:'button',text:'✓',colorScheme:'emerald', btnType:'button', btnFn:()=>onDecideOffer('accepted',offer.id)}" />
+                    <app-clickable-component
+                        [properties]="{type:'button',text:'✗',colorScheme:'red', btnType:'button', btnFn:()=>onDecideOffer('rejected',offer.id)}" />
+                    }
+                    @else {
+                    <small class="text-xs text-gray-700 text-center">Already decided</small>
+                    }
                 </div>
 
             </div>
