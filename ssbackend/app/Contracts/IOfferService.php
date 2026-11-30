@@ -2,6 +2,7 @@
 
 namespace App\Contracts;
 
+use App\DTOs\OfferDTOs\DecideDTO;
 use App\DTOs\OfferDTOs\StoreDTO;
 use App\Enums\StatusTypes;
 use App\Models\Offer;
@@ -15,5 +16,5 @@ interface IOfferService
     public function makeOffer(StoreDTO $DTO): Offer;
     public function cancelOffer(int $id): Offer;
     public function myOffers(): Collection;
-    public function decideOffer(int $id, StatusTypes $type): Offer;
+    public function decideOffer(DecideDTO $dto): Offer;
 }
