@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Contracts\IAchievementService;
 use App\Contracts\IAuthService;
 use App\Contracts\IAdvertService;
+use App\Contracts\IChatDetailsService;
 use App\Contracts\IChatService;
 use App\Contracts\IMeetingService;
 use App\Contracts\IOfferService;
@@ -16,6 +17,7 @@ use App\Contracts\IUserService;
 use App\Services\AchievementService;
 use App\Services\AdvertService;
 use App\Services\AuthService;
+use App\Services\ChatDetailsService;
 use App\Services\ChatService;
 use App\Services\MeetingService;
 use App\Services\OfferService;
@@ -46,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(IUserInterestService::class, UserInterestsService::class);
         $this->app->bind(IChatService::class, ChatService::class);
         $this->app->bind(IMeetingService::class, MeetingService::class);
+        $this->app->bind(IChatDetailsService::class, ChatDetailsService::class);
     }
 
     /**
