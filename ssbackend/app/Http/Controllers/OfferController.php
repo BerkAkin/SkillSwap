@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Contracts\IOfferService;
+use App\DTOs\OfferDTOs\DecideDTO;
 use App\DTOs\OfferDTOs\StoreDTO;
-use App\Enums\StatusTypes;
+
+use App\Http\Requests\OfferRequests\OfferDecisionRequest;
 use App\Http\Requests\OfferRequests\StoreRequest;
 use App\Http\Resources\AdvertResource\UserAdvertOffersGetResource;
 use App\Http\Resources\OfferResources\GetResource;
@@ -53,23 +55,16 @@ class OfferController extends Controller
         ], 201);
     }
 
-    public function accept(int $id)
+    public function decideOffer(int $id, OfferDecisionRequest $request)
     {
-        $result = $this->service->decideOffer($id, StatusTypes::Accepted);
+        $dto = DecideDTO::fromArray($id, $request->validated());
+        $result = $this->service->decideOffer($dto);
         return response()->json([
-            'message' => 'Offer has been accepted',
+            'message' => 'Decision has been made on offer',
             'data' => $result,
         ], 200);
     }
 
-    public function reject(int $id)
-    {
-        $result = $this->service->decideOffer($id, StatusTypes::Rejected);
-        return response()->json([
-            'message' => 'Offer has been rejected',
-            'data' => $result,
-        ], 200);
-    }
 
     public function myOffers()
     {
