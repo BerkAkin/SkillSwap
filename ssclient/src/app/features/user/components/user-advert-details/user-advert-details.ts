@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { UserAdvertDetailsService } from '../../services/user-advert-details-service';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgClass } from '@angular/common';
 import { UserChatService } from '../../services/user-chat-service';
 import { UserOfferService } from '../../services/user-offer-service';
 import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
 
 @Component({
   selector: 'app-user-advert-details',
-  imports: [DatePipe, ClickableComponent],
+  imports: [DatePipe, ClickableComponent, NgClass],
   templateUrl: './user-advert-details.html',
   styleUrl: './user-advert-details.css',
 })
