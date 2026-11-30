@@ -26,7 +26,7 @@ Route::get('/meetings/types', [MeetingController::class, 'meetingTypes']);
 
 Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
 
-    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/logout', [AuthController::class, 'logout']); //DONE
 
     //USER GENERAL INFO
     Route::get('/me', [UserController::class, 'meInfo']); //DONE
@@ -47,14 +47,14 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
     Route::get('/offers/{id}', [OfferController::class, 'show']); //DONE
     Route::delete('/me/offers/{id}', [OfferController::class, 'destroy']);
     Route::get('/me/offers', [OfferController::class, 'myOffers']);
-    Route::post('/offers/{id}/accept', [OfferController::class, 'accept']);
-    Route::post('/offers/{id}/reject', [OfferController::class, 'reject']);
+
+    Route::put('/offers/{id}/decide', [OfferController::class, 'decideOffer']); //DONE
 
     //SKILL AND WISHLIST
     Route::post('/me/skills/{id}', [UserInterestController::class, 'storeSkill']); //DONE
-    Route::delete('/me/skills/{id}', [UserInterestController::class, 'destroySkill']);
+    Route::delete('/me/skills/{id}', [UserInterestController::class, 'destroySkill']); //DONE
     Route::post('/me/wishlist/{id}', [UserInterestController::class, 'storeWish']); //DONE
-    Route::delete('/me/wishlist/{id}', [UserInterestController::class, 'destroyWish']);
+    Route::delete('/me/wishlist/{id}', [UserInterestController::class, 'destroyWish']); //DONE
 
     //CHATS
     Route::get('/chats/{offerId}', [ChatController::class, 'getMessages']); //DONE
