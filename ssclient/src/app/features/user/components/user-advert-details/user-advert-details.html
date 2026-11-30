@@ -101,7 +101,7 @@
             @if (this.userAdvertDetailService.offersResponse(); as response) {
 
             @for (offer of response.offers.data; track offer.id) {
-            <div class="line-wrapper" (click)="this.getMessages(offer.id)">
+            <div class="line-wrapper">
 
                 <div class="col-span-3 col-def">
                     <p class="text-sm text-gray-700 ">
@@ -116,7 +116,8 @@
                 </div>
 
                 <div class="col-span-3 col-def">
-                    <p class="text-sm text-gray-700 ">
+                    <p [ngClass]="offer.status==='accepted'?  'text-green-700':'text-red-600'"
+                        class="text-sm text-gray-700 ">
                         {{ offer.status }}
                     </p>
                 </div>
@@ -127,8 +128,12 @@
                     <app-clickable-component
                         [properties]="{type:'button',text:'✗',colorScheme:'red', btnType:'button', btnFn:()=>onDecideOffer('rejected',offer.id)}" />
                     }
-                    @else {
-                    <small class="text-xs text-gray-700 text-center">Already decided</small>
+                    @else if(offer.status==='accepted'){
+                    <app-clickable-component class="text-sm"
+                        [properties]="{type:'button',text:'Show Chat',colorScheme:'orange', btnType:'button', btnFn:this.getMessages.bind(this,offer.id)}" />
+                    }
+                    @else{
+                    <small class="text-sm text-gray-700 text-center">Already decided</small>
                     }
                 </div>
 
