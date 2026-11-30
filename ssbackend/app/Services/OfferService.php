@@ -31,7 +31,7 @@ class OfferService implements IOfferService
         $loggedInUser = Auth::id();
         return Offer::whereHas('advert', function ($query) use ($loggedInUser) {
             $query->where('user_id', $loggedInUser);
-        })->with('advert')->findOrFail($id);
+        })->with(['advert:id', 'user:id,firstname,lastname', 'skill:id,name,description'])->findOrFail($id);
     }
 
     public function makeOffer(StoreDTO $DTO): Offer

@@ -13,14 +13,15 @@ class GetResource extends JsonResource
         return [
             'id' => $this->id,
             'offer_user' => [
-                'id' => $this->user_id,
-                'username' => $this->user->firstname
+                'id' => $this->user->id,
+                'username' => $this->user->firstname . " " . $this->user->lastname,
             ],
             'offer_skill' => [
-                'id'=> $this->skill_id,
-                'name'=> $this->skill->name,
+                'id' => $this->skill->id,
+                'name' => $this->skill->name,
+
             ],
-            'status'=>$this->status,
+            'status' => $this->status,
         ];
     }
 }
