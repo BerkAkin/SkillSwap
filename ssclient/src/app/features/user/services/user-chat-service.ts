@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
-import { IChatMessagesResponseModel } from '../models/IChatMessagesResponseModel';
+import { IChatDetailResponseModel } from '../models/IChatDetailResponseModel';
 import { API_ENDPOINTS } from '../../../core/constants/api-endpoints';
 import { IChatMessageModel } from '../models/IChatMessageModel';
 import { map } from 'rxjs';
@@ -12,35 +12,42 @@ export class UserChatService {
 
     offerId = signal<number | null>(null);
     chat_id = signal<number>(-1);
+    offer_skill = signal<{ id: number, name: string } | null>(null);
+    offerer_user = signal<{ id: number, name: string } | null>(null);
+    offer_status = signal<string>("");
     current_page = signal<number>(1);
     total_records = signal<number>(0);
     last_page = signal<number>(1);
     chatMessages = signal<IChatMessageModel[] | null>(null);
 
-
     getMessages(offerId: number, page: number = 1) {
         this.offerId.set(offerId);
-        return this.httpClient.get<IChatMessagesResponseModel>(`${API_ENDPOINTS.adverts.chat}/${this.offerId()}?page=${page}`)
+        return this.httpClient.get<IChatDetailResponseModel>(`${API_ENDPOINTS.offers.getDetails}/${this.offerId()}?page=${page}`)
             .pipe(
-                map((rsp: IChatMessagesResponseModel) => (
+                map((rsp: IChatDetailResponseModel) => (
                     {
                         ...rsp,
                         response: {
                             ...rsp.response,
-                            messages: this.reverseMessagesOrder(rsp.response.messages)
+                            chat: {
+                                ...rsp.response.chat,
+                                messages: this.reverseMessagesOrder(rsp.response.chat.messages)
+                            }
                         }
                     }
                 ))
             )
             .subscribe({
-                next: (rsp: IChatMessagesResponseModel) => {
-                    this.chatMessages.update((current) => [...rsp.response.messages, ...current || []]);
-                    this.current_page.set(rsp.response.current_page);
-                    this.total_records.set(rsp.response.total);
-                    this.last_page.set(rsp.response.last_page);
-                    this.chat_id.set(rsp.response.chat_id);
+                next: (rsp: IChatDetailResponseModel) => {
+                    this.chatMessages.update((current) => [...rsp.response.chat.messages, ...current || []]);
+                    this.current_page.set(rsp.response.chat.current_page);
+                    this.total_records.set(rsp.response.chat.total);
+                    this.last_page.set(rsp.response.chat.last_page);
 
-                    console.log('Chat messages fetched successfully:', rsp);
+                    this.chat_id.set(rsp.response.chat.id);
+                    this.offer_status.set(rsp.response.offer.status);
+                    this.offerer_user.set(rsp.response.offer.user);
+                    this.offer_skill.set(rsp.response.offer.skill);
                 },
                 error: (error: any) => {
                     console.error('Error fetching chat messages:', error);
@@ -49,12 +56,7 @@ export class UserChatService {
     }
 
     sendMessage(message: string,) {
-        this.httpClient.post(`${API_ENDPOINTS.adverts.chat}/${this.chat_id()}`, { message: message })
-            .pipe()
-            .subscribe({
-                next: (response) => console.log(response),
-                error: (err) => console.log(err)
-            })
+        return this.httpClient.post(`${API_ENDPOINTS.chat.sendMessage}/${this.chat_id()}`, { message: message })
     }
 
     addNewMessageToChatWindow(message: IChatMessageModel) {
