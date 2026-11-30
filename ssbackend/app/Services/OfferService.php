@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Contracts\IOfferService;
+use App\DTOs\OfferDTOs\DecideDTO;
 use App\DTOs\OfferDTOs\StoreDTO;
 use App\Enums\StatusTypes;
 use App\Models\Chat;
@@ -55,32 +56,36 @@ class OfferService implements IOfferService
     }
 
 
-    public function decideOffer(int $id, StatusTypes $type): Offer
+    public function decideOffer(DecideDTO $dto): Offer
     {
         $loggedInUser = Auth::id();
-        $offer = Offer::whereHas('advert', function ($query) use ($loggedInUser) {
-            $query->where('user_id', $loggedInUser);
-        })->findOrFail($id);
 
-        if ($offer->status == StatusTypes::Pending) {
-            DB::transaction(function () use ($offer, $type, $loggedInUser) {
-                $offer->update([
-                    'status' => $type,
-                ]);
+        return DB::transaction(function () use ($dto, $loggedInUser) {
 
-                $chat = Chat::create([
+            $offer = Offer::whereHas('advert', function ($query) use ($loggedInUser) {
+                $query->where('user_id', $loggedInUser);
+            })->lockForUpdate()->findOrFail($dto->offerId);
+
+            if ($offer->status !== StatusTypes::Pending) {
+                throw new \Exception('Offer status is not pending and decided');
+            }
+
+            $offer->update([
+                'status' => $dto->decision,
+            ]);
+
+            if ($dto->decision === StatusTypes::Accepted->value) {
+                Chat::create([
                     'offer_id' => $offer->id,
                     'advert_id' => $offer->advert_id,
                     'adverter_user_id' => $loggedInUser,
                     'offerer_user_id' => $offer->user_id,
-                    'status' => StatusTypes::Accepted,
+                    'status' => StatusTypes::Open,
                 ]);
+            }
 
-            });
-        } else {
-            throw new \Exception('Offer status is not pending and decided');
-        }
-        return $offer;
+            return $offer;
+        });
     }
 
     public function myOffers(): Collection
