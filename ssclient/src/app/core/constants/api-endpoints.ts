@@ -8,7 +8,12 @@ export const API_ENDPOINTS = {
     adverts: {
         getAll: `${environment.apiUrl}/adverts`,
         offers: `${environment.apiUrl}/advert/offers`,
-        chat: `${environment.apiUrl}/chats`,
+    },
+    offers: {
+        getDetails: `${environment.apiUrl}/getChatDetails`
+    },
+    chat: {
+        sendMessage: `${environment.apiUrl}/chats`,
     },
     skills: {
         getAll: `${environment.apiUrl}/skills`
