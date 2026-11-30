@@ -57,21 +57,22 @@ export class UserOfferChat {
       date: new Date().toString(),
     }
 
-    try {
-      this.userChatService.sendMessage(newMessage.message);
-    }
-    catch (error) {
-      console.log("Error while sending message: ", error);
-      return;
-    }
+    this.userChatService.sendMessage(newMessage.message)
+      .subscribe({
+        next: (resp: any) => {
+          this.isSendingMessage = true;
+          this.userChatService.addNewMessageToChatWindow(newMessage);
+          this.userMessage = "";
 
-    this.isSendingMessage = true;
-    this.userChatService.addNewMessageToChatWindow(newMessage);
+          requestAnimationFrame(() => {
+            this.messageContainerElement?.nativeElement.scrollTo({ top: this.messageContainerElement?.nativeElement.scrollHeight })
+          })
 
-    requestAnimationFrame(() => {
-      this.messageContainerElement?.nativeElement.scrollTo({ top: this.messageContainerElement?.nativeElement.scrollHeight })
-    })
+        },
+        error: (error: any) => {
+          console.log("Error while sending message: ", error);
 
-    this.userMessage = "";
+        }
+      })
   }
 }
