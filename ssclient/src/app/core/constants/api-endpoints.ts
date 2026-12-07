@@ -13,7 +13,7 @@ export const API_ENDPOINTS = {
         decideOffer: (id: number) => `${environment.apiUrl}/offers/${id}/decide`,
     },
     chat: {
-        chat: `${environment.apiUrl}/chats`, //hem mesaj alma hem gönderme için kullanılır
+        chat: `${environment.apiUrl}/chats`,
     },
     skills: {
         getAll: `${environment.apiUrl}/skills`
@@ -23,6 +23,7 @@ export const API_ENDPOINTS = {
     },
     meetings: {
         getMeetingTypes: `${environment.apiUrl}/meetings/types`,
+        getOfferMeetings: `${environment.apiUrl}/meetings`, //offerId ekleneir yanına 
     },
     settings: {
         getSettings: `${environment.apiUrl}/settings`
