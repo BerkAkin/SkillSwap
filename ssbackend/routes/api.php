@@ -61,6 +61,7 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
 
     //MEETINGS
     Route::post('/meetings', [MeetingController::class, 'store']);
+    Route::get('/meetings/{offerId}', [MeetingController::class, 'show']);
     Route::get('/me/meetings', [MeetingController::class, 'index']);
     Route::put('/me/meetings/{id}', [MeetingController::class, 'update']);
 
