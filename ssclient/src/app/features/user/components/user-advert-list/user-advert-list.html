@@ -6,15 +6,15 @@
         <div class="col-span-4 flex items-center justify-end space-x-1">
             <button class="page-button" (click)="this.userAdvertService.previousPage()">🡰</button>
             <p class="text-gray-700 font-semibold font-rubik text-sm">
-                {{this.userAdvertService.userAdvertsResponse()?.data?.current_page}}
-                /{{this.userAdvertService.userAdvertsResponse()?.data?.last_page}}
+                {{this.userAdvertStateService.userAdvertsResponse()?.data?.current_page}}
+                /{{this.userAdvertStateService.userAdvertsResponse()?.data?.last_page}}
             </p>
             <button class="page-button" (click)="this.userAdvertService.nextPage()">🡲</button>
         </div>
     </div>
     <div class="flex-1 space-y-2">
-        @for(advert of this.userAdvertService.userAdvertsResponse()?.data?.adverts; track advert.id){
-        <div class="line-wrapper" (click)="this.userAdvertDetailsService.getData(advert.id)">
+        @for(advert of this.userAdvertStateService.userAdvertsResponse()?.data?.adverts; track advert.id){
+        <div class="line-wrapper" (click)="this.advertOffersWFService.workflow(advert)">
             <div class="col-span-3 col-def">
                 <app-info-pill-component [text]="advert.status"
                     [colorScheme]="advert.status==='open' ? 'orange' : 'gray'" />
