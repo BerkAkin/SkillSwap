@@ -6,55 +6,21 @@
     </div>
     <div class="flex-1">
         @if(!userChatStateService.chat()?.response?.messages) {
-        <div class="text-center">
-            <p class="text-gray-400 font-rubik text-sm ">
+        <div class="text-center border border-gray-300 border-dashed">
+            <p class="text-gray-400 text-sm p-2">
                 Select an offer to start chatting or see past conversations
             </p>
         </div>
         }
         @else {
-
-
-
-        <div class="text-center mb-2 border border-gray-300 p-2 min-h-[110px]">
-            <div class="flex items-center px-2">
-                <p class="text-gray-700 font-semibold">
-                    Schedule Meeting
-                </p>
-            </div>
-            <div class="grid grid-cols-12 gap-2 p-2">
-                <div class="col-span-6 flex flex-col">
-                    <small class="text-start py-1">Date and Time</small>
-                    <input type="datetime-local" class="schedule-inputs" [(ngModel)]="scheduledMeetingDate" />
-                </div>
-                <div class="col-span-6 flex flex-col">
-                    <small class="text-start py-1">Meeting Type</small>
-                    <select class="schedule-inputs" [(ngModel)]="scheduledMeetingPlace">
-                        <option value="" selected>Select Type</option>
-                        @for(meetingTypes of this.meetingTypesService.meetingTypes(); track $index) {
-                        <option [value]="meetingTypes.id">
-                            {{meetingTypes.name}}
-                        </option>
-                        }
-                    </select>
-                </div>
-            </div>
-            <div class="flex justify-end p-2">
-                <app-clickable-component
-                    [properties]="{text: 'Schedule', type:'button', btnType:'button', colorScheme:'emerald', btnFn:onScheduleMeeting.bind(this)}" />
-            </div>
-        </div>
-
-
-
         <div class="flex-1 border border-gray-300">
             <div class="shrink-0 h-10 p-4 flex justify-between border-b border-gray-300 items-center">
                 <p class="text-gray-700  font-semibold">
-                    {{this.userOfferStateService.selectedOfferDetails()?.offer_user }} -
-                    {{this.userOfferStateService.selectedOfferDetails()?.offer_skill }}
+                    {{this.userOfferStateService.selectedOfferDetails()!.offer_user?.username }} -
+                    {{this.userOfferStateService.selectedOfferDetails()!.offer_skill?.name }}
                 </p>
                 <p class="text-gray-700  font-semibold">
-                    {{this.userOfferStateService.selectedOfferDetails()?.status }}
+                    {{this.userOfferStateService.selectedOfferDetails()!.status }}
                 </p>
             </div>
             <div #messageContainer (scroll)="onScroll()"
@@ -69,11 +35,14 @@
                 }
                 }
             </div>
+            @if(this.userOfferStateService.selectedOfferDetails()?.status!=='accepted'){
+            }@else {
             <div class="shrink-0 border-t border-gray-300 flex">
                 <input class="message-input" type="text" [(ngModel)]="userMessage" placeholder="Message..." />
                 <app-clickable-component class="send-button"
                     [properties]="{type:'button',text:'Send',colorScheme:'stone', btnType:'button', btnFn:onSendMessage.bind(this)}" />
             </div>
+            }
         </div>
 
         }
