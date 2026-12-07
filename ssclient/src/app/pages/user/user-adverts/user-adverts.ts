@@ -4,10 +4,11 @@ import { UserAdvertList } from '../../../features/user/components/user-advert-li
 import { UserAdvertService } from '../../../features/user/services/user-advert-service';
 import { UserOfferChat } from '../../../features/user/components/user-offer-chat/user-offer-chat';
 import { UserAdvertOffers } from '../../../features/user/components/user-advert-offers/user-advert-offers';
+import { UserOfferMeeting } from '../../../features/user/components/user-offer-meeting/user-offer-meeting';
 
 @Component({
   selector: 'app-my-adverts',
-  imports: [AdvertCreator, UserAdvertList, UserAdvertOffers, UserOfferChat],
+  imports: [AdvertCreator, UserAdvertList, UserAdvertOffers, UserOfferChat, UserOfferMeeting],
   templateUrl: './user-adverts.html',
   styleUrl: './user-adverts.css',
 })
