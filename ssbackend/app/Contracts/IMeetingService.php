@@ -13,6 +13,7 @@ interface IMeetingService
     public function Create(StoreDTO $DTO): ?Meeting;
     public function Update(UpdateDTO $DTO);
     public function GetAll(): Collection;
+    public function Show(int $Id);
     public function GetConflictedMeetings(): Collection;
     public function DecideResult(DecideResultDTO $DTO);
     public function meetingTypes(): array;
