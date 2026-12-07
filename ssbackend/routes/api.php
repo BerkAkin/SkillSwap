@@ -4,7 +4,6 @@ use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\AdvertController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChatController;
-use App\Http\Controllers\ChatDetailController;
 use App\Http\Controllers\MeetingController;
 use App\Http\Controllers\OfferController;
 use App\Http\Controllers\SettingController;
@@ -64,9 +63,6 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
     Route::post('/meetings', [MeetingController::class, 'store']);
     Route::get('/me/meetings', [MeetingController::class, 'index']);
     Route::put('/me/meetings/{id}', [MeetingController::class, 'update']);
-
-    //CHATDETAILS
-    Route::get('/getChatDetails/{offerId}', [ChatDetailController::class, 'getDetails']); //DONE
 
 });
 
