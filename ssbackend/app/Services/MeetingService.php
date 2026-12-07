@@ -28,6 +28,20 @@ class MeetingService implements IMeetingService
         })->get();
     }
 
+    public function Show(int $offerId)
+    {
+        $loggedInUser = Auth::id();
+        return Meeting::with([
+            'adverter:id,firstname,lastname',
+            'offerer:id,firstname,lastname',
+            'meetingType:id,name',
+        ])->where('offer_id', $offerId)->where(function ($query) use ($loggedInUser) {
+            $query->where('adverter_id', $loggedInUser)
+                ->orWhere('offerer_id', $loggedInUser);
+        })->first();
+    }
+
+
     public function Create(StoreDTO $DTO): ?Meeting
     {
         $loggedInUser = Auth::id();
