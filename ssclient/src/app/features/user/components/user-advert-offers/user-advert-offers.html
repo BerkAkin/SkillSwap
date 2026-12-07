@@ -2,37 +2,38 @@
 
     <div class="h-10 shrink-0 items-center justify-start">
         <p class="text-gray-700 text-xl font-rubik font-semibold">
-            Advert Details
+            Selected Advert
         </p>
     </div>
 
     <div class="flex-1">
         <div class="h-27 shrink-0 bg-white shadow-xs">
-            @if (this.userAdvertDetailService.advertDetailsResponse(); as response) {
+            @if (this.userAdvertStateService.selectedAdvertDetails(); as response) {
             <div class="grid grid-cols-12 h-full text-sm  border border-gray-300 p-3">
 
                 <div class="col-span-6 flex items-center gap-1">
                     <span class="text-gray-400">Status:</span>
-                    <p class="text-gray-700 font-semibold">{{response.detail.status}}</p>
+                    <p class="text-gray-700 font-semibold">
+                        {{this.userAdvertStateService.selectedAdvertDetails()?.status}}</p>
                 </div>
 
                 <div class="col-span-6 flex items-center justify-end">
                     <span class="text-gray-400 font-normal ">
-                        {{ response.detail.created_at | date:'dd.MM.yyyy'}}
+                        {{ this.userAdvertStateService.selectedAdvertDetails()!.created_at | date:'dd.MM.yyyy' }}
                     </span>
                 </div>
 
                 <div class="col-span-12 flex items-center gap-1">
                     <span class="text-gray-400">Advert:</span>
                     <span class="text-gray-700 font-semibold">
-                        {{ response.detail.skill.name }}
+                        {{ this.userAdvertStateService.selectedAdvertDetails()!.skill.name }}
                     </span>
                 </div>
 
                 <div class="col-span-12 flex items-center gap-1 min-w-0">
                     <span class="text-gray-400 shrink-0">Description:</span>
                     <span class="text-gray-700 font-semibold truncate">
-                        {{ response.detail.skill.description }}
+                        {{ this.userAdvertStateService.selectedAdvertDetails()!.skill.description }}
                     </span>
                 </div>
 
@@ -50,13 +51,13 @@
         <div class="h-10 shrink-0 grid grid-cols-12 mt-2">
             <div class="col-span-8 flex items-center">
                 <p class="text-gray-700 font-rubik font-semibold">
-                    Offers of Advert
+                    Offers
                 </p>
             </div>
 
-            @if (this.userAdvertDetailService.offersResponse(); as response) {
+            @if (this.userOfferStateService.offersResponse(); as response) {
             <div class="col-span-4 flex items-center justify-end space-x-1 font-rubik font-semibold ">
-                <button class="page-button" (click)="this.userAdvertDetailService.previousPage()"
+                <button class="page-button" (click)="this.userOfferService.previousPage()"
                     [disabled]="response.offers.current_page <= 1">
                     🡰
                 </button>
@@ -65,7 +66,7 @@
                     {{ response.offers.current_page }}/{{ response.offers.last_page }}
                 </p>
 
-                <button class="page-button" (click)="this.userAdvertDetailService.nextPage()"
+                <button class="page-button" (click)="this.userOfferService.nextPage()"
                     [disabled]="response.offers.current_page >= response.offers.last_page">
                     🡲
                 </button>
@@ -98,7 +99,7 @@
 
         <div class="flex-1 space-y-2 max-h-[430px] overflow-y-auto">
 
-            @if (this.userAdvertDetailService.offersResponse(); as response) {
+            @if (this.userOfferStateService.offersResponse(); as response) {
 
             @for (offer of response.offers.data; track offer.id) {
             <div class="line-wrapper">
@@ -130,7 +131,7 @@
                     }
                     @else if(offer.status==='accepted'){
                     <app-clickable-component class="text-sm"
-                        [properties]="{type:'button',text:'Show Chat',colorScheme:'orange', btnType:'button', btnFn:this.getMessages.bind(this,offer.id)}" />
+                        [properties]="{type:'button',text:'Show Chat',colorScheme:'orange', btnType:'button', btnFn:this.onShowChat.bind(this,offer)}" />
                     }
                     @else{
                     <small class="text-sm text-gray-700 text-center">Already decided</small>
