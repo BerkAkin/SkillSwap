@@ -2,6 +2,9 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { UserAdvertStateService } from '../states/user-advert-state-service';
 import { UserOfferStateService } from '../states/user-offer-state-service';
+import { UserMeetingStateService } from '../states/user-meeting-state-service';
+import { IMeetingResponseModel } from '../models/IMeetingResponseModel';
+import { API_ENDPOINTS } from '../../../core/constants/api-endpoints';
 
 @Injectable({
     providedIn: 'root'
@@ -9,9 +12,9 @@ import { UserOfferStateService } from '../states/user-offer-state-service';
 export class UserMeetingsService {
     constructor(
         private httpClient: HttpClient,
-        private userAdvertStateService: UserAdvertStateService,
-        private userOfferStateService: UserOfferStateService,
-
+        public userAdvertStateService: UserAdvertStateService,
+        public userOfferStateService: UserOfferStateService,
+        public userMeetingStateService: UserMeetingStateService,
     ) { }
 
     scheduleMeeting(date: string, place: number, offerId: number) {
@@ -22,7 +25,17 @@ export class UserMeetingsService {
             offerId: offerId,
             offererId: this.userOfferStateService.selectedOfferDetails()!.offer_user.id,
         }
-
-        console.log("Scheduling meeting with data:", meeting);
+        //meeting creation kısmı yapılacak burada.
     }
+
+    getMeetingDetails() {
+        return this.httpClient.get<IMeetingResponseModel>
+            (`${API_ENDPOINTS.meetings.getOfferMeetings}/${this.userOfferStateService.selectedOfferDetails()?.id}`)
+            .subscribe({
+                next: resp => { this.userMeetingStateService.selectedMeeting.set(resp); console.log(resp) },
+                error: error => console.log(error),
+            });
+    }
+
+    decideMeetingResult() { }
 }
