@@ -1,0 +1,61 @@
+<div class="text-center min-h-[110px]">
+    <div class="h-10 shrink-0 flex items-center justify-start">
+        <p class="text-gray-700 text-xl font-rubik font-semibold">
+            Meeting Details
+        </p>
+    </div>
+    @if(userOfferStateService.selectedOfferDetails(); as detail){
+    @if(detail.status==="accepted"){
+    <div class="grid grid-cols-12 gap-2 p-2 border border-gray-300">
+        <div class="col-span-6 flex flex-col">
+            <small class="text-start py-1">Date and Time</small>
+            <input type="datetime-local" class="schedule-inputs" [(ngModel)]="scheduledMeetingDate" />
+        </div>
+        <div class="col-span-6 flex flex-col">
+            <small class="text-start py-1">Meeting Type</small>
+            <select class="schedule-inputs" [(ngModel)]="scheduledMeetingPlace" name="meetingType">
+                <option value="" selected>Select Type</option>
+                @for(meetingTypes of meetingTypesService.meetingTypes(); track $index) {
+                <option [value]="meetingTypes.id">
+                    {{meetingTypes.name}}
+                </option>
+                }
+            </select>
+        </div>
+        <div class="col-span-12 flex justify-end">
+            <app-clickable-component
+                [properties]="{text: 'Schedule', type:'button', btnType:'button', colorScheme:'emerald', btnFn:onScheduleMeeting.bind(this)}" />
+        </div>
+    </div>
+    }
+    @else {
+    <div>
+        @if (userMeetingStateService.selectedMeeting()?.data; as meeting) {
+        <div class="border border-gray-300 p-2 bg-white grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+            <p class="meeting-label">Adverter: <span class="meeting-value">{{ meeting.adverter }}</span></p>
+            <p class="meeting-label">Offerer: <span class="meeting-value">{{ meeting.offerer }}</span></p>
+            <p class="meeting-label">Meeting On: <span class="meeting-value">{{ meeting.meeting_type }}</span></p>
+            <p class="meeting-label">Status: <span class="meeting-value">{{ meeting.status }}</span></p>
+            <p class="meeting-label">Adverter Approval: <span class="meeting-value">{{ meeting.adverter_approval
+                    }}</span></p>
+            <p class="meeting-label">Offerer Approval: <span class="meeting-value">{{ meeting.offerer_approval }}</span>
+            </p>
+            <p class="meeting-label">Date: <span class="meeting-value">{{ meeting.date }}</span></p>
+        </div>
+        }
+    </div>
+    <div class="border border-gray-300 p-2 bg-white grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+        Approve ve reject butonları olacak burda
+    </div>
+    }
+
+    }
+    @else{
+    <div class="h-full flex items-center justify-center border border-gray-300 border-dashed">
+        <p class="text-gray-400 text-sm p-2">
+            Select an offer to schedule a meeting or see meeting details
+        </p>
+    </div>
+
+    }
+</div>
