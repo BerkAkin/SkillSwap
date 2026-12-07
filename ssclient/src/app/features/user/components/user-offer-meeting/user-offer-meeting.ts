@@ -1,0 +1,31 @@
+import { Component } from '@angular/core';
+import { UserMeetingsService } from '../../services/user-meetings-service';
+import { FormsModule } from '@angular/forms';
+import { UserOfferStateService } from '../../states/user-offer-state-service';
+import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
+import { MeetingTypesService } from '../../../meetings/services/meeting-types-service';
+import { UserMeetingStateService } from '../../states/user-meeting-state-service';
+
+@Component({
+  selector: 'app-user-offer-meeting',
+  imports: [FormsModule, ClickableComponent],
+  templateUrl: './user-offer-meeting.html',
+  styleUrl: './user-offer-meeting.css',
+})
+export class UserOfferMeeting {
+  constructor(
+    public userMeetingService: UserMeetingsService,
+    public userOfferStateService: UserOfferStateService,
+    public meetingTypesService: MeetingTypesService,
+    public userMeetingStateService: UserMeetingStateService,
+  ) { }
+
+  scheduledMeetingDate: string | null = null;
+  scheduledMeetingPlace: number | null = null;
+
+  onScheduleMeeting() {
+    this.userMeetingService.scheduleMeeting(
+      this.scheduledMeetingDate!, this.scheduledMeetingPlace!,
+      this.userOfferStateService.selectedOfferDetails()!.id);
+  }
+}
