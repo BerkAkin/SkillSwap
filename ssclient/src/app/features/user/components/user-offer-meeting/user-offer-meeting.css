@@ -1,0 +1,13 @@
+@reference 'tailwindcss';
+
+.schedule-inputs {
+    @apply w-full px-2 py-1 border outline-none text-sm border-gray-300;
+}
+
+.meeting-label {
+    @apply text-gray-400 text-sm p-2;
+}
+
+.meeting-value {
+    @apply text-sm text-gray-700 font-semibold;
+}
