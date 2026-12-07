@@ -10,6 +10,7 @@ use App\Http\Requests\MeetingRequests\DecideResultRequest;
 use App\Http\Requests\MeetingRequests\StoreRequest;
 use App\Http\Requests\MeetingRequests\UpdateRequest;
 use App\Http\Resources\MeetingResource\GetResource;
+use App\Http\Resources\MeetingResource\GetTypesResource;
 
 class MeetingController extends Controller
 {
@@ -71,7 +72,7 @@ class MeetingController extends Controller
         $result = $this->service->meetingTypes();
         return response()->json([
             'message' => 'Meeting types fetched successfully',
-            'data' => $result
+            'data' => GetTypesResource::collection($result),
         ], 200);
     }
 }
