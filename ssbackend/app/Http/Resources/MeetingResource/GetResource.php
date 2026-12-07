@@ -15,13 +15,14 @@ class GetResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-           'status'=> $this->status,
-           'date'=>$this->date,
-           'meeting_type'=> $this->meeting_type_id,
-           'offerer_id'=>$this->offerer_id,
-           'adverter_id'=>$this->adverter_id,
-           'adverter_approval'=>$this->adverter_approval,
-           'offerer_approval'=>$this->offerer_approval,
+            'id' => $this->id,
+            'status' => $this->status,
+            'date' => $this->date,
+            'meeting_type' => $this->meetingType->name,
+            'offerer' => $this->offerer->firstname . ' ' . $this->offerer->lastname,
+            'adverter' => $this->adverter->firstname . ' ' . $this->adverter->lastname,
+            'adverter_approval' => $this->adverter_approval,
+            'offerer_approval' => $this->offerer_approval,
         ];
     }
 }
