@@ -48,6 +48,15 @@ class MeetingController extends Controller
         ], 201);
     }
 
+    public function show(int $offerId)
+    {
+        $data = $this->service->Show($offerId);
+        return response()->json([
+            'message' => 'Meeting details fetched successfully',
+            'data' => new GetResource($data),
+        ], 200);
+    }
+
     public function getConflicts()
     {
         $result = $this->service->GetConflictedMeetings();
