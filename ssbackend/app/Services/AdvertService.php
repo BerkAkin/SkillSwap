@@ -112,7 +112,8 @@ class AdvertService implements IAdvertService
 
     public function myAdverts(): LengthAwarePaginator
     {
-        return $this->model::with(['user:id,firstname', 'skill:id,name,description',])->where('user_id', Auth::id())->paginate(8);
+        return $this->model::
+            with(['user:id,firstname', 'skill:id,name,description',])->where('user_id', Auth::id())->paginate(1);
     }
 
     public function myAdvertDetails(int $id)
