@@ -1,9 +1,13 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, signal, ViewChild } from '@angular/core';
 import { UserChatService } from '../../services/user-chat-service';
 import { ChatBubble } from '../../../general/components/chat-bubble/chat-bubble';
 import { FormsModule } from '@angular/forms';
 import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
 import { IChatMessageModel } from '../../models/IChatMessageModel';
+import { MeetingTypesService } from '../../../meetings/services/meeting-types-service';
+import { UserMeetingsService } from '../../services/user-meetings-service';
+import { UserChatStateService } from '../../states/user-chat-state-service';
+import { UserOfferStateService } from '../../states/user-offer-state-service';
 
 @Component({
   selector: 'app-user-offer-chat',
@@ -13,12 +17,23 @@ import { IChatMessageModel } from '../../models/IChatMessageModel';
 })
 export class UserOfferChat {
 
-  constructor(public userChatService: UserChatService) { }
+  constructor(
+    public userChatService: UserChatService,
+    public userChatStateService: UserChatStateService,
+    public userOfferStateService: UserOfferStateService,
+    public meetingTypesService: MeetingTypesService,
+    private userMeetingService: UserMeetingsService
+  ) { }
 
   messageContainerElement: ElementRef<HTMLDivElement> | undefined;
   userMessage: string = '';
   elementHeight: number = 0;
+
+  scheduledMeetingDate: string | null = null;
+  scheduledMeetingPlace: number | null = null;
+
   private isSendingMessage = false;
+
 
   @ViewChild('messageContainer')
   set messageContainer(element: ElementRef<HTMLDivElement> | undefined) {
@@ -40,10 +55,11 @@ export class UserOfferChat {
   onScroll() {
     if (!this.messageContainerElement) return;
 
-    if (this.messageContainerElement.nativeElement.scrollTop === 0 && this.userChatService.current_page() < this.userChatService.last_page()) {
-      const nextPage = this.userChatService.current_page() + 1;
-      this.userChatService.current_page.set(nextPage);
-      this.userChatService.getMessages(this.userChatService.offerId()!, nextPage);
+    if (this.messageContainerElement.nativeElement.scrollTop === 0
+      && this.userChatStateService.chat()!.response?.current_page < this.userChatStateService.chat()!.response?.last_page) {
+      const nextPage = this.userChatStateService.chat()!.response?.current_page + 1;
+      this.userChatStateService.chat()!.response.current_page = nextPage;
+      this.userChatService.getMessages(nextPage);
     }
   }
 
@@ -76,4 +92,7 @@ export class UserOfferChat {
       })
   }
 
+  onScheduleMeeting() {
+    this.userMeetingService.scheduleMeeting(this.scheduledMeetingDate!, this.scheduledMeetingPlace!, this.userOfferStateService.selectedOfferDetails()!.id);
+  }
 }
