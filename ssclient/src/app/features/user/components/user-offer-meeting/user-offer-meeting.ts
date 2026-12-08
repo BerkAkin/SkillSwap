@@ -24,8 +24,18 @@ export class UserOfferMeeting {
   scheduledMeetingPlace: number | null = null;
 
   onScheduleMeeting() {
-    this.userMeetingService.scheduleMeeting(
-      this.scheduledMeetingDate!, this.scheduledMeetingPlace!,
-      this.userOfferStateService.selectedOfferDetails()!.id);
+    this.userMeetingService.scheduleMeeting(this.scheduledMeetingDate!, this.scheduledMeetingPlace!)
+      .subscribe({
+        next: resp => console.log(resp),
+        error: err => console.log(err)
+      })
+  }
+
+  onDecideMeetingResult(decision: 'rejected' | 'accepted',) {
+    this.userMeetingService.decideMeetingResult(decision)
+      .subscribe({
+        next: resp => console.log(resp),
+        error: err => { console.log(err); console.log(decision) }
+      });
   }
 }
