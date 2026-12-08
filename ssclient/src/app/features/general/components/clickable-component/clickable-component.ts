@@ -12,7 +12,7 @@ import { NgClass } from '@angular/common';
 })
 export class ClickableComponent {
   properties = input.required<IClickableModel>();
-  defaultBtnProps = "inline-flex  hover:text-white border font-bold  cursor-pointer px-4 font-medium transition font-rubik"
+  defaultBtnProps = "inline-flex  hover:text-white border font-bold text-center cursor-pointer px-4 font-medium transition font-rubik"
 
   getStyle = () => ({
     'emerald': `border-emerald-600 bg-white hover:bg-emerald-600 text-emerald-600 ${this.defaultBtnProps}`,
