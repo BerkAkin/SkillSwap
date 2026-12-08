@@ -9,21 +9,27 @@ final readonly class StoreDTO
 {
 
     public function __construct(
-        public string $meetingTypeId,
-        public Date $date,
+        public string $meetingId,
+        public string $date,
         public string $advertId,
         public string $offerId,
-        public StatusTypes $type,
+        public StatusTypes $status,
+        public StatusTypes $offerer_approval,
+        public StatusTypes $adverter_approval,
 
-    ) {}
+    ) {
+    }
 
-    public static function fromArray(array $data):self{
+    public static function fromArray(array $data): self
+    {
         return new self(
-            meetingTypeId: $data['meeting_type_id'],
+            meetingId: $data['meetingId'],
             date: $data['date'],
-            advertId:$data['advert_id'],
-            offerId:$data['offer_id'],
-            type: StatusTypes::Pending,
+            advertId: $data['advertId'],
+            offerId: $data['offerId'],
+            status: StatusTypes::Pending,
+            offerer_approval: StatusTypes::Pending,
+            adverter_approval: StatusTypes::Pending,
         );
     }
 }
