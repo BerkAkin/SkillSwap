@@ -25,7 +25,7 @@
             </div>
             <div #messageContainer (scroll)="onScroll()"
                 class="flex flex-col flex-1 space-y-2 p-4 max-h-[400px] overflow-y-auto">
-                @for (message of userChatStateService.chat()!.response?.messages || []; track $index) {
+                @for (message of userChatStateService.chat()?.response?.messages || []; track $index) {
                 @if(message.isMe) {
                 <app-chat-bubble [message]="message.message" [date]="message.date"
                     [isMe]="message.isMe"></app-chat-bubble>
