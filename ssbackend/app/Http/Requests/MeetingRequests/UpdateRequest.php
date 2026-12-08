@@ -4,6 +4,7 @@ namespace App\Http\Requests\MeetingRequests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateRequest extends FormRequest
 {
@@ -23,8 +24,7 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'meeting_id'=>'integer|required',
-            'choice'=>'bool|required',
+            'decision' => ['required', 'string', Rule::in(['accepted', 'rejected'])],
         ];
     }
 }
