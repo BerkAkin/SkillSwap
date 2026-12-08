@@ -25,10 +25,10 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-           'date'=>'required|date',
-           'advert_id'=>'required',
-           'offer_id'=> 'required',
-           'meeting_type_id'=>'required'
+            'advertId' => 'required|integer',
+            'date' => 'required|string',
+            'offerId' => 'required|integer',
+            'meetingId' => 'required|integer'
         ];
     }
 }
