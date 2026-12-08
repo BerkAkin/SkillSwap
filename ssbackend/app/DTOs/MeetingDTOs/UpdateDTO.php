@@ -8,14 +8,16 @@ final readonly class UpdateDTO
 {
 
     public function __construct(
-        public bool $choice,
-        public int $meetingId,
-    ) {}
+        public string $decision,
+        public int $id,
+    ) {
+    }
 
-    public static function fromArray(array $data):self{
+    public static function fromArray(array $data, int $id): self
+    {
         return new self(
-            choice:$data['choice'],
-            meetingId: $data['meeting_id'],
+            decision: $data['decision'],
+            id: $id
         );
     }
 }
