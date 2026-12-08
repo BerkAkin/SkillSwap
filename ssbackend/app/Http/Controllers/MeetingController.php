@@ -38,13 +38,12 @@ class MeetingController extends Controller
     }
 
 
-    public function update(UpdateRequest $request)
+    public function update(UpdateRequest $request, int $id)
     {
-        $dto = UpdateDTO::fromArray($request->validated());
-        $result = $this->service->Update($dto);
+        $dto = UpdateDTO::fromArray($request->validated(), $id);
+        $this->service->Update($dto);
         return response()->json([
             'message' => 'Your decision saved successfully',
-            'data' => $result
         ], 201);
     }
 
