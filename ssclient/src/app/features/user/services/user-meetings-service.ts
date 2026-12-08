@@ -17,25 +17,27 @@ export class UserMeetingsService {
         public userMeetingStateService: UserMeetingStateService,
     ) { }
 
-    scheduleMeeting(date: string, place: number, offerId: number) {
+    scheduleMeeting(date: string, place: number) {
         const meeting = {
             date: date,
-            place: place,
+            meetingId: place,
             advertId: this.userAdvertStateService.selectedAdvertDetails()!.id,
-            offerId: offerId,
-            offererId: this.userOfferStateService.selectedOfferDetails()!.offer_user.id,
+            offerId: this.userOfferStateService.selectedOfferDetails()?.id,
         }
-        //meeting creation kısmı yapılacak burada.
+        return this.httpClient.post<{ message: string }>(API_ENDPOINTS.meetings.meeting, meeting)
     }
 
     getMeetingDetails() {
         return this.httpClient.get<IMeetingResponseModel>
-            (`${API_ENDPOINTS.meetings.getOfferMeetings}/${this.userOfferStateService.selectedOfferDetails()?.id}`)
+            (`${API_ENDPOINTS.meetings.meeting}/${this.userOfferStateService.selectedOfferDetails()?.id}`)
             .subscribe({
                 next: resp => { this.userMeetingStateService.selectedMeeting.set(resp); console.log(resp) },
                 error: error => console.log(error),
             });
     }
 
-    decideMeetingResult() { }
+    decideMeetingResult(decision: 'rejected' | 'accepted') {
+        return this.httpClient.put<{ message: string }>
+            (`${API_ENDPOINTS.meetings.meeting}/${this.userMeetingStateService.selectedMeeting()?.data.id}`, { decision: decision })
+    }
 }
