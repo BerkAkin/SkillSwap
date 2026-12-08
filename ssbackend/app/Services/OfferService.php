@@ -80,7 +80,7 @@ class OfferService implements IOfferService
                     'advert_id' => $offer->advert_id,
                     'adverter_user_id' => $loggedInUser,
                     'offerer_user_id' => $offer->user_id,
-                    'status' => StatusTypes::Open,
+                    'status' => StatusTypes::Accepted,
                 ]);
             }
 
