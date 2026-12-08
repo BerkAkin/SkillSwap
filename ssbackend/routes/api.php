@@ -60,10 +60,10 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
     Route::post('/chats/{chatId}', [ChatController::class, 'sendMessage']); //DONE
 
     //MEETINGS
-    Route::post('/meetings', [MeetingController::class, 'store']);
-    Route::get('/meetings/{offerId}', [MeetingController::class, 'show']);
     Route::get('/me/meetings', [MeetingController::class, 'index']);
-    Route::put('/me/meetings/{id}', [MeetingController::class, 'update']);
+    Route::post('/meetings', [MeetingController::class, 'store']); //DONE
+    Route::get('/meetings/{offerId}', [MeetingController::class, 'show']); //DONE
+    Route::put('/meetings/{id}', [MeetingController::class, 'update']); //DONE
 
 });
 
