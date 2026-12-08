@@ -7,7 +7,7 @@ export interface IMeetingResponseModel {
         meeting_type: string,
         offerer: string,
         adverter: string,
-        adverter_approval: string,
-        offerer_approval: string
+        your_approval: string,
+        buddy_approval: string
     }
 }
