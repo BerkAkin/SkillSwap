@@ -97,7 +97,7 @@
             </div>
         </div>
 
-        <div class="flex-1 space-y-2 max-h-[430px] overflow-y-auto">
+        <div class="flex-1 space-y-1 max-h-[430px] overflow-y-auto">
 
             @if (this.userOfferStateService.offersResponse(); as response) {
 
@@ -131,14 +131,14 @@
                     }
                     @else if(offer.status==='accepted'){
                     <app-clickable-component class="text-sm"
-                        [properties]="{type:'button',text:'Show Chat',colorScheme:'orange', btnType:'button', btnFn:this.onShowChat.bind(this,offer)}" />
+                        [properties]="{type:'button',text:'Details',colorScheme:'orange', btnType:'button', btnFn:this.onShowChat.bind(this,offer)}" />
                     }
                     @else if(offer.status==='scheduled'){
                     <app-clickable-component class="text-sm"
-                        [properties]="{type:'button',text:'Show Details',colorScheme:'sky', btnType:'button', btnFn:this.onShowChat.bind(this,offer)}" />
+                        [properties]="{type:'button',text:'Details',colorScheme:'sky', btnType:'button', btnFn:this.onShowChat.bind(this,offer)}" />
                     }
                     @else{
-                    <small class="text-sm text-red-500 text-center">Already decided</small>
+                    <small class="text-sm text-red-500 text-center"></small>
                     }
                 </div>
 
