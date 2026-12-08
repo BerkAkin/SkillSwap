@@ -11,7 +11,9 @@ use App\Models\Advert;
 use App\Models\Meeting;
 use App\Models\MeetingType;
 use App\Models\Offer;
+use DB;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 
@@ -44,53 +46,69 @@ class MeetingService implements IMeetingService
 
     public function Create(StoreDTO $DTO): ?Meeting
     {
-        $loggedInUser = Auth::id();
-        $advert = Advert::findOrFail($DTO->advertId);
-        $offer = Offer::findOrFail($DTO->offerId);
+        return DB::transaction(function () use ($DTO) {
 
-        $adverterId = $advert->user_id;
-        $offererId = $offer->user_id;
+            $loggedInUser = Auth::id();
+            $advert = Advert::findOrFail($DTO->advertId);
+            $offer = Offer::findOrFail($DTO->offerId);
 
-        if ($advert->meetings()->exists()) {
-            return null;
-        }
+            $adverterId = $advert->user_id;
+            $offererId = $offer->user_id;
 
-        if ((int) $adverterId !== (int) $loggedInUser && (int) $offererId !== (int) $loggedInUser) {
-            throw new \Exception("You are not the owner of this advert or offer");
-        }
+            if ((int) $adverterId !== (int) $loggedInUser) {
+                throw new \Exception("You are not the owner of this advert");
+            }
 
-        return $this->model::create([
-            'advert_id' => $DTO->advertId,
-            'offer_id' => $DTO->offerId,
+            $meeting = $this->model::create([
+                'advert_id' => $DTO->advertId,
+                'offer_id' => $DTO->offerId,
+                'adverter_id' => $adverterId,
+                'offerer_id' => $offererId,
+                'adverter_approval' => $DTO->adverter_approval,
+                'offerer_approval' => $DTO->offerer_approval,
+                'meeting_type_id' => $DTO->meetingId,
+                'status' => $DTO->status,
+                'date' => Carbon::parse($DTO->date),
+            ]);
 
-            'adverter_id' => $adverterId,
-            'offerer_id' => $offererId,
+            $offer->update([
+                'status' => StatusTypes::Scheduled
+            ]);
 
-            'meeting_type_id' => $DTO->meetingTypeId,
-            'status' => $DTO->type,
-            'date' => $DTO->date,
-        ]);
+            return $meeting;
+        });
+
+
     }
 
     public function Update(UpdateDTO $DTO)
     {
         $loggedInUser = Auth::id();
-
-        $meeting = $this->model::findOrFail($DTO->meetingId);
+        $meeting = $this->model::findOrFail($DTO->id);
 
         if ((int) $meeting->offerer_id === (int) $loggedInUser) {
-            $meeting->update([
-                'offerer_approval' => $DTO->choice,
-            ]);
+            if ($meeting->offerer_approval === StatusTypes::Pending) {
+                $meeting->update([
+                    'offerer_approval' => $DTO->decision,
+                ]);
+            } else {
+                throw new \Exception('You already made a decision');
+            }
+
         } elseif ((int) $meeting->adverter_id === (int) $loggedInUser) {
-            $meeting->update([
-                'adverter_approval' => $DTO->choice,
-            ]);
+            if ($meeting->adverter_approval === StatusTypes::Pending) {
+                $meeting->update([
+                    'adverter_approval' => $DTO->decision,
+                ]);
+            } else {
+                throw new \Exception('You already made a decision');
+            }
+
         } else {
             throw new \Exception('You are not a participant of this meeting.');
         }
 
-        $this->CheckMeetingStatus($meeting);
+        // $this->CheckMeetingStatus($meeting);
     }
 
     public function GetConflictedMeetings(): Collection
