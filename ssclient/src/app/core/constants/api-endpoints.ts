@@ -23,8 +23,10 @@ export const API_ENDPOINTS = {
     },
     meetings: {
         getMeetingTypes: `${environment.apiUrl}/meetings/types`,
-        getOfferMeetings: `${environment.apiUrl}/meetings`, //offerId ekleneir yanına 
+        meeting: `${environment.apiUrl}/meetings`, //hem offerId ile get hem meeting post için hem de meetingId ile udpdate için
     },
+    //daha sonra bu endpointler ayrılacak ve servis içinde endpoint sonuna vesaire ekleme işlemi yapılmayacak 
+    // onun yerine burada metot haline getirilecek gerekirse interceptorda body ve parametre ekleme işlemleri yapılacak
     settings: {
         getSettings: `${environment.apiUrl}/settings`
     },
