@@ -36,19 +36,27 @@
             <p class="meeting-label">Offerer: <span class="meeting-value">{{ meeting.offerer }}</span></p>
             <p class="meeting-label">Meeting On: <span class="meeting-value">{{ meeting.meeting_type }}</span></p>
             <p class="meeting-label">Status: <span class="meeting-value">{{ meeting.status }}</span></p>
-            <p class="meeting-label">Adverter Approval: <span class="meeting-value">{{ meeting.adverter_approval
+            <p class="meeting-label">Your Approval: <span class="meeting-value">{{ meeting.your_approval
                     }}</span></p>
-            <p class="meeting-label">Offerer Approval: <span class="meeting-value">{{ meeting.offerer_approval }}</span>
+            <p class="meeting-label">Buddy Approval: <span class="meeting-value">{{ meeting.buddy_approval }}</span>
             </p>
             <p class="meeting-label">Date: <span class="meeting-value">{{ meeting.date }}</span></p>
         </div>
+        @if (meeting.your_approval==="pending") {
+        <div class="border-x border-b border-gray-300 p-2 bg-white grid grid-cols-12 gap-x-4">
+            <div class="col-span-6 flex justify-center items-center">
+                <app-clickable-component
+                    [properties]="{type:'button', btnType:'button', colorScheme:'red', text:'Dissatisfied', btnFn:onDecideMeetingResult.bind(this,'rejected')}" />
+            </div>
+            <div class="col-span-6 flex justify-center items-center">
+                <app-clickable-component
+                    [properties]="{type:'button', btnType:'button', colorScheme:'emerald', text:'Satisfied', btnFn:onDecideMeetingResult.bind(this,'accepted')}" />
+            </div>
+        </div>
+        }
         }
     </div>
-    <div class="border border-gray-300 p-2 bg-white grid grid-cols-1 sm:grid-cols-2 gap-x-4">
-        Approve ve reject butonları olacak burda
-    </div>
     }
-
     }
     @else{
     <div class="h-full flex items-center justify-center border border-gray-300 border-dashed">
