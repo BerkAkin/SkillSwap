@@ -18,15 +18,9 @@ import { SkillService } from '../../../features/skills/services/skill-service';
 })
 export class UserProfile implements OnInit {
 
-  constructor(private userInfoService: UserInfoService,
-    private achievementsService: AchievementService,
-    private settingsService: SettingsService,
-    private skillsService: SkillService) { }
+  constructor(private userInfoService: UserInfoService) { }
 
   ngOnInit() {
     this.userInfoService.loadUserData();
-    this.achievementsService.loadAchievements();
-    this.settingsService.loadSettings();
-    this.skillsService.loadSkills();
   }
 }
