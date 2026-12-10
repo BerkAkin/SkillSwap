@@ -6,7 +6,7 @@ export const API_ENDPOINTS = {
         register: `${environment.apiUrl}/register`
     },
     adverts: {
-        getAll: `${environment.apiUrl}/adverts`,
+        adverts: `${environment.apiUrl}/adverts`, //hem get hem post
         offers: `${environment.apiUrl}/advert/offers`,
     },
     offers: {
