@@ -1,0 +1,5 @@
+@reference 'tailwindcss';
+
+.skill-selector {
+    @apply focus:outline-none border border-gray-300 px-2 py-1 my-1 shadow-xs text-sm text-gray-600 font-semibold min-w-[150px] outline-none;
+}
