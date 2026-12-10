@@ -10,7 +10,7 @@ import { tap } from 'rxjs';
 })
 
 export class AdvertsService {
-    constructor(private http: HttpClient) { }
+    constructor(private httpClient: HttpClient) { }
 
     adverts = signal<IAdvertModel[] | null>(null);
 
@@ -20,7 +20,7 @@ export class AdvertsService {
             return;
         }
 
-        return this.http.get<IAdvertResponse>(API_ENDPOINTS.adverts.getAll)
+        return this.httpClient.get<IAdvertResponse>(API_ENDPOINTS.adverts.adverts)
             .pipe(
                 tap(resp => { })
             )
@@ -28,5 +28,9 @@ export class AdvertsService {
                 next: response => this.adverts.set(response.data),
                 error: error => console.log("Error on fetching adverts", error),
             })
+    }
+
+    createAdvert(id: string) {
+        return this.httpClient.post<IAdvertResponse>(`${API_ENDPOINTS.adverts.adverts}`, { skill_id: id });
     }
 }
