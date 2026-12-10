@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\StatusTypes;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -80,27 +81,35 @@ class AdvertService implements IAdvertService
 
     }
 
-    public function Create(StoreDTO $DTO): ?Advert
+    public function create(StoreDTO $dto): ?Advert
     {
-        $exists = Skill::where('id', $DTO->skillId)->exists();
-        if (!$exists) {
-            throw new \Exception('Skill does not exist');
+        $userId = Auth::id();
+
+        if (!Skill::whereKey($dto->skillId)->exists()) {
+            throw new \Exception('Skill does not exist.');
         }
 
-        $advertExists = Advert::where('user_id', Auth::id())->where('skill_id', $DTO->skillId)->exists();
-        if ($advertExists) {
-            throw new \Exception('You already have an advert with this type of skill');
+        $hasExistingAdvert = Advert::where('user_id', $userId)
+            ->where('skill_id', $dto->skillId)
+            ->exists();
+
+        if ($hasExistingAdvert) {
+            throw new \Exception('You already have an advert for this skill.');
         }
 
+        $openAdvertCount = Advert::where('user_id', $userId)
+            ->where('status', StatusTypes::Open)
+            ->count();
 
-        $advert = Advert::create([
-            'user_id' => Auth::id(),
-            'skill_id' => $DTO->skillId,
-            'status' => $DTO->status
+        if ($openAdvertCount >= 2) {
+            throw new \Exception('You can have a maximum of 2 active adverts.');
+        }
+
+        return Advert::create([
+            'user_id' => $userId,
+            'skill_id' => $dto->skillId,
+            'status' => $dto->status,
         ]);
-        Cache::tags(['adverts'])->flush(); //caching mantıkları iyileştirilecek.
-        Cache::put("advert:{$advert->id}", (new GetResource($advert))->resolve(), 300);
-        return $advert;
     }
 
     public function Destroy(int $id)
