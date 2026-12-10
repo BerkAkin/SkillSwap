@@ -98,7 +98,7 @@ class AdvertService implements IAdvertService
             'skill_id' => $DTO->skillId,
             'status' => $DTO->status
         ]);
-        Cache::tags(['adverts'])->flush();
+        Cache::tags(['adverts'])->flush(); //caching mantıkları iyileştirilecek.
         Cache::put("advert:{$advert->id}", (new GetResource($advert))->resolve(), 300);
         return $advert;
     }
