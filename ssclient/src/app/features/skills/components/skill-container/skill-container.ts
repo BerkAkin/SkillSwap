@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkillService } from '../../services/skill-service';
 import { SkillPill } from '../skill-pill/skill-pill';
 
@@ -8,11 +8,7 @@ import { SkillPill } from '../skill-pill/skill-pill';
   templateUrl: './skill-container.html',
   styleUrl: './skill-container.css',
 })
-export class SkillContainer implements OnInit {
-
+export class SkillContainer {
   constructor(public skillService: SkillService) { }
 
-  ngOnInit() {
-    this.skillService.loadSkills();
-  }
 }
