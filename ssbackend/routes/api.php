@@ -36,7 +36,7 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
     //ADVERTS
     Route::get('/me/adverts', [AdvertController::class, 'myAdverts']); //DONE
     Route::get('/me/adverts/{id}', [AdvertController::class, 'myAdvertDetails']); //DONE
-    Route::post('/adverts', [AdvertController::class, 'store']);
+    Route::post('/adverts', [AdvertController::class, 'store']); //DONE
     Route::delete('/adverts/{id}', [AdvertController::class, 'destroy']);
 
     //OFFERS
