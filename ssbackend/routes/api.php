@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('throttle:general')->group(function () {
     Route::get('/skills', [SkillController::class, 'index']); //DONE
+    Route::get('/achievements', [AchievementController::class, 'index']); //DONE
+    Route::get('/settings', [SettingController::class, 'index']); //DONE
     Route::get('/adverts', [AdvertController::class, 'index']); //DONE
     Route::get('/adverts/{id}', [AdvertController::class, 'show']); //DONE
     Route::post('/register', [AuthController::class, 'register']); //DONE
@@ -81,13 +83,13 @@ Route::middleware(['auth:sanctum', 'role:admin', 'throttle:admin'])->group(funct
     Route::put('/socials/{id}', [SocialController::class, 'update']);
     Route::delete('/socials/{id}', [SocialController::class, 'destroy']);
 
-    Route::get('/achievements', [AchievementController::class, 'index']); //DONE
+
     Route::get('/achievements/{id}', [AchievementController::class, 'show']);
     Route::post('/achievements', [AchievementController::class, 'store']);
     Route::put('/achievements/{id}', [AchievementController::class, 'update']);
     Route::delete('/achievements/{id}', [AchievementController::class, 'destroy']);
 
-    Route::get('/settings', [SettingController::class, 'index']); //DONE
+
     Route::get('/settings/{id}', [SettingController::class, 'show']);
     Route::post('/settings', [SettingController::class, 'store']);
     Route::put('/settings/{id}', [SettingController::class, 'update']);
