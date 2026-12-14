@@ -33,4 +33,8 @@ export class AdvertsService {
     createAdvert(id: string) {
         return this.httpClient.post<IAdvertResponse>(`${API_ENDPOINTS.adverts.adverts}`, { skill_id: id });
     }
+
+    makeOffer(advertId: string, skillId: string) {
+        return this.httpClient.post<{ message: string }>(`${API_ENDPOINTS.adverts.makeOffer(advertId)}`, { skill_id: skillId });
+    }
 }
