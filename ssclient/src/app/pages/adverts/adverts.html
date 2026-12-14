@@ -6,21 +6,15 @@
     <div class="grid grid-cols-12 mt-6 gap-8">
 
         <div class="col-span-3">
-            <div class="w-full h-[270px] m-h-[270px] px-4">
-                <div class="size-full bg-white border border-gray-300 shadow-sm space-y-2">
+            <div class="w-full px-4">
+                <div class="size-full bg-white border border-gray-300 shadow-sm space-y-1">
                     <div class="text-center mt-4">
                         <p class="text-2xl font-semibold text-gray-700 font-rubik">Filters</p>
                     </div>
                     <div class="p-3">
                         <select
-                            class="h-[40px] min-w-full text-sm ps-1 text-gray-600 border bg-white border-gray-300 focus:outline-none font-semibold">
+                            class="h-[30px] min-w-full text-sm ps-1 text-gray-600 border bg-white border-gray-300 focus:outline-none font-semibold">
                             <option selected>Category:</option>
-                        </select>
-                    </div>
-                    <div class="p-3">
-                        <select
-                            class="h-[40px] min-w-full text-sm ps-1 text-gray-600 border bg-white border-gray-300 focus:outline-none font-semibold">
-                            <option selected>Language:</option>
                         </select>
                     </div>
                     <div class="p-3 flex justify-center">
@@ -39,17 +33,18 @@
                     <option selected>Sort By:</option>
                 </select>
             </div>
-            <div class="mt-4 space-y-4">
+            <div class="grid grid-cols-12 gap-2 my-2">
                 @for (advert of advertsService.adverts(); track advert.id) {
-                <div class="col-span-12">
+                <div class="col-span-3">
                     <app-advert-card [data]="advert" />
                 </div>
                 }
             </div>
-            <div class="my-6">
+            <div class="my-2">
                 <app-advert-table [data]="advertsService.adverts()" />
             </div>
         </div>
+
 
     </div>
 
