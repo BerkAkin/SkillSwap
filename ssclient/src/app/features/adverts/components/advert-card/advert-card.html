@@ -21,7 +21,10 @@
                 [properties]="{type:'button',text:`${chosenAdvert() ?'⨉':'☰'}`, colorScheme:`${chosenAdvert()?'red':'emerald'}`, btnFn:chooseAdvert.bind(this,data()?.id!)}" />
         </div>
     </div>
-    @if (chosenAdvert() != null) {
-    <app-offer-card [advertId]="this.chosenAdvert()" />
-    }
+    <div class="absolute -top-5 -right-0">
+        @if (chosenAdvert() != null) {
+        <app-offer-card [advertId]="this.chosenAdvert()" />
+        }
+
+    </div>
 </div>
