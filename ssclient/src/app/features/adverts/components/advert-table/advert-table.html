@@ -3,36 +3,38 @@
   <table class="w-full text-left table-auto min-w-max">
     <thead>
       <tr class="font-rubik text-gray-700 text-sm border-b border-gray-300">
-        <th class="p-4">
+        <th class="p-2">
           <p class="block font-normal">Title</p>
         </th>
-        <th class="p-4">
+        <th class="p-2">
           <p class="block font-normal">Description</p>
         </th>
-        <th class="p-4">
+        <th class="p-2">
           <p class="block font-normal">User</p>
         </th>
-        <th class="p-4">
-          <p class="block font-normal">Status</p>
+        <th class="p-2 flex justify-center">
+          <p class="block font-normal">Make Offer</p>
         </th>
       </tr>
     </thead>
     <tbody>
       @for (advert of data(); track advert.id) {
       <tr class="hover:bg-gray-50 text-sm text-gray-600 font-rubik cursor-pointer">
-        <td class="p-4">
+        <td class="p-2">
           <p class="block">{{ advert.skill.name }}</p>
         </td>
-        <td class="p-4">
+        <td class="p-2">
           <p class="block">{{ advert.skill.description }}</p>
         </td>
-        <td class="p-4 text-sky-500">
+        <td class="p-2">
           <p class="block ">{{ advert.user.name }}</p>
         </td>
-        <td class="p-4">
-          <p class="block">{{ advert.status }}</p>
+        <td class="p-2 justify-center flex">
+          <app-offer-card [advertId]="advert.id" />
+        </td>
       </tr>
       }
     </tbody>
   </table>
+
 </div>
