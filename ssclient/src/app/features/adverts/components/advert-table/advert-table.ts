@@ -1,10 +1,10 @@
 import { Component, input } from '@angular/core';
-import { IAdvertResponse } from '../../models/IAdvertResponse';
 import { IAdvertModel } from '../../models/IAdvertCard';
+import { OfferCard } from '../offer-card/offer-card';
 
 @Component({
   selector: 'app-advert-table',
-  imports: [],
+  imports: [OfferCard],
   templateUrl: './advert-table.html',
   styleUrl: './advert-table.css',
 })
