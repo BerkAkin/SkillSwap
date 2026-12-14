@@ -11,7 +11,6 @@ import { OfferCard } from '../offer-card/offer-card';
 })
 export class AdvertCard {
   data = input<IAdvertModel>();
-
   chosenAdvert = signal<string | null>(null);
 
   chooseAdvert(id: string) {
