@@ -37,14 +37,18 @@ class OfferService implements IOfferService
 
     public function makeOffer(StoreDTO $DTO): Offer
     {
-        $offer = Offer::create([
-            'user_id' => Auth::id(),
-            'status' => StatusTypes::Pending,
-            'advert_id' => $DTO->advertId,
-            'skill_id' => $DTO->skillId,
-            'meeting_type_id' => $DTO->meetingTypeId,
-        ]);
-        return $offer;
+        $exists = Offer::where('user_id', Auth::id())->where('advert_id', $DTO->advertId)->exists();
+
+        if (!$exists) {
+            $offer = Offer::create([
+                'user_id' => Auth::id(),
+                'status' => StatusTypes::Pending,
+                'advert_id' => $DTO->advertId,
+                'skill_id' => $DTO->skillId,
+            ]);
+            return $offer;
+        }
+        throw new \Exception('You already have an offer for this advert');
     }
 
 
