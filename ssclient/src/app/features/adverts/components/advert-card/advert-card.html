@@ -1,32 +1,27 @@
-<div class="border border-gray-300 h-[200px] max-h-[200px] shadow-sm bg-whitecard grid grid-cols-12">
-    <div class="col-span-2 p-6">
-        <div class="border size-full border-gray-300"></div>
-    </div>
-    <div class="col-span-8 p-6">
-        <div class="h-[30%] text-start">
-            <p class="text-gray-700 font-medium text-xl font-rubik">
+<div class="border border-gray-300 shadow-xs bg-white card max-h-[80px] h-[80px] min-h-[80px] p-1 relative">
+    <div class="col-span-2 grid grid-cols-12">
+        <div class="col-span-2 border border-gray-300 m-1"></div>
+        <div class="col-span-10 px-2">
+            <p class="text-gray-700 font-medium font-rubik whitespace-nowrap text-ellipsis overflow-hidden">
                 {{data()?.skill?.name}}
             </p>
-        </div>
-        <div class="h-[40%] text-start max-w-[35%]">
-            <p class="text-lg text-gray-600 font-rubik">
+            <p class="text-sm text-gray-600 font-rubik text-ellipsis whitespace-nowrap overflow-hidden">
                 {{data()?.skill?.description}}
             </p>
         </div>
-        <div class="h-[30%] flex items-end text-start">
-            <p class="text-sky-600  font-semibold">
+    </div>
+    <div class="grid grid-cols-12">
+        <div class="col-span-8 px-2">
+            <p class="text-gray-700 font-semibold">
                 {{data()?.user?.name}}
             </p>
         </div>
-    </div>
-    <div class="col-span-2 p-6">
-        <div class="h-[30%]">
-        </div>
-        <div class="h-[40%]">
-        </div>
-        <div class="h-[30%] flex items-center justify-end">
-            <app-clickable-component [properties]="{type:'button',text:'Offer ➜', colorScheme:'emerald'}" />
+        <div class="col-span-4 max-h-[40px] flex justify-end">
+            <app-clickable-component
+                [properties]="{type:'button',text:`${chosenAdvert() ?'⨉':'☰'}`, colorScheme:`${chosenAdvert()?'red':'emerald'}`, btnFn:chooseAdvert.bind(this,data()?.id!)}" />
         </div>
     </div>
-    <!-- {{data()?.id}} -->
+    @if (chosenAdvert() != null) {
+    <app-offer-card [advertId]="this.chosenAdvert()" />
+    }
 </div>
