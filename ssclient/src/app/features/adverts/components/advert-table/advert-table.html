@@ -1,39 +1,61 @@
-<div
-  class="my-4 relative w-full h-full overflow-hidden max-h-[300px] max-w-full shadow-sm bg-white border border-gray-300">
-  <table class="w-full text-left table-auto min-w-max">
+<div class="my-4 w-full overflow-x-auto border border-gray-300 bg-white shadow-xs">
+
+  <table class="w-full min-w-[750px] text-left border-collapse">
     <thead>
-      <tr class="font-rubik text-gray-700 text-sm border-b border-gray-300">
-        <th class="p-2">
-          <p class="block font-normal">Title</p>
-        </th>
-        <th class="p-2">
-          <p class="block font-normal">Description</p>
-        </th>
-        <th class="p-2">
-          <p class="block font-normal">User</p>
-        </th>
-        <th class="p-2 flex justify-center">
-          <p class="block font-normal">Make Offer</p>
-        </th>
+      <tr class="bg-gray-50 border-b border-gray-300 text-gray-700 font-rubik">
+        <th class="px-4 py-4 w-16"> </th>
+        <th class="px-4 py-4">Skill</th>
+        <th class="px-4 py-4">Description</th>
+        <th class="px-4 py-4">User</th>
+        <th class="px-4 py-4 text-end">Action</th>
       </tr>
     </thead>
-    <tbody>
+
+    <tbody class="divide-y divide-gray-300">
+
       @for (advert of data(); track advert.id) {
-      <tr class="hover:bg-gray-50 text-sm text-gray-600 font-rubik cursor-pointer">
-        <td class="p-2">
-          <p class="block">{{ advert.skill.name }}</p>
+      <tr class="group hover:bg-gray-50/80">
+
+        <td class="px-4 py-3">
+          <div class="size-10 border border-gray-300 flex items-center justify-center">
+          </div>
         </td>
-        <td class="p-2">
-          <p class="block">{{ advert.skill.description }}</p>
+        <td class="px-4 py-3">
+          <p class="font-semibold text-gray-700 text-sm whitespace-nowrap">
+            {{ advert.skill.name }}
+          </p>
         </td>
-        <td class="p-2">
-          <p class="block ">{{ advert.user.name }}</p>
+        <td class="px-4 py-3 max-w-[280px]">
+          <p class="text-gray-700 text-sm whitespace-nowrap">
+            {{ advert.skill.description }}
+          </p>
         </td>
-        <td class="p-2 justify-center flex">
+        <td class="px-4 py-3">
+          <div class="flex items-center gap-2">
+            <span class="text-sm  text-gray-700 whitespace-nowrap">
+              {{ advert.user.name }}
+            </span>
+          </div>
+        </td>
+        <td class="px-4 py-3 text-end flex justify-end">
           <app-offer-card [advertId]="advert.id" />
         </td>
       </tr>
       }
+
+      @empty {
+      <tr>
+        <td colspan="5" class="py-12 text-center">
+          <p class="text-sm font-medium text-gray-600">
+            No adverts found.
+          </p>
+          <p class="text-xs text-gray-400 mt-1">
+            There are currently no available adverts.
+          </p>
+        </td>
+      </tr>
+      }
+
     </tbody>
   </table>
 
