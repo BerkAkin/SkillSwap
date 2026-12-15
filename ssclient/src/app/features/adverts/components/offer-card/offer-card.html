@@ -2,7 +2,7 @@
     <div class="col-span-7">
         <select class="select-b" id="OfferSkillSelector" name="OfferSkillSelector" [(ngModel)]="skillId">
             <option selected value="">Skill...</option>
-            @for(skill of skillService.skills();track skill.id ){
+            @for(skill of userSkills.userdata()?.skills;track skill.id ){
             <option [value]="skill.id">{{skill.name}}</option>
             }
         </select>
