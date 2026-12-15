@@ -1,6 +1,6 @@
-import { IAdvertModel } from "./IAdvertCard";
+import { IAdvertModel } from "./IAdvertModel";
 
 export interface IAdvertResponse {
     message: string;
-    data: IAdvertModel[];
+    data: IAdvertModel;
 }
