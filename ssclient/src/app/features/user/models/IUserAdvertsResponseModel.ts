@@ -1,9 +1,9 @@
-import { IUserAdvertModel } from "./IUserAdvertsModel";
+import { IAdvertDataModel } from "../../adverts/models/IAdvertDataModel";
 
 export interface IUserAdvertResponseModel {
     message: string;
     data: {
-        adverts: IUserAdvertModel[];
+        data: IAdvertDataModel[];
         current_page: number;
         last_page: number;
     };
