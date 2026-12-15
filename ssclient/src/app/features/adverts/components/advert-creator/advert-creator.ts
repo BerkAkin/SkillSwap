@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { SkillService } from '../../../skills/services/skill-service';
 import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
 import { FormsModule } from '@angular/forms';
 import { AdvertsService } from '../../services/adverts-service';
+import { UserInfoService } from '../../../user/services/user-info-service';
 
 @Component({
   selector: 'app-advert-creator',
@@ -12,7 +12,7 @@ import { AdvertsService } from '../../services/adverts-service';
 })
 export class AdvertCreator {
 
-  constructor(public SkillService: SkillService, private advertService: AdvertsService) { }
+  constructor(public userSkills: UserInfoService, private advertService: AdvertsService) { }
 
   public selectedSkillId: string = "";
 
