@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { IAdvertResponse } from '../models/IAdvertResponse';
 import { API_ENDPOINTS } from '../../../core/constants/api-endpoints';
-import { IAdvertModel } from '../models/IAdvertCard';
-import { tap } from 'rxjs';
+import { IAdvertModel } from '../models/IAdvertModel';
+import { IAdvertFiltersModel } from '../models/IAdvertFiltersModel';
 
 @Injectable({
     providedIn: 'root',
@@ -12,22 +12,51 @@ import { tap } from 'rxjs';
 export class AdvertsService {
     constructor(private httpClient: HttpClient) { }
 
-    adverts = signal<IAdvertModel[] | null>(null);
+    adverts = signal<IAdvertModel | null>(null);
 
+    currentFilters: IAdvertFiltersModel = { category: "" };
+    currentOrder: string = "DESC";
 
-    getAdverts() {
-        if (this.adverts() !== null) {
-            return;
+    getAdverts(filters: IAdvertFiltersModel = this.currentFilters, order: string = this.currentOrder, page: number = 1) {
+
+        this.currentFilters = filters;
+        this.currentOrder = order;
+
+        return this.httpClient.get<IAdvertResponse>(API_ENDPOINTS.adverts.adverts, {
+            params: {
+                category_filter: filters.category,
+                order: order,
+                page: page,
+            }
         }
+        ).subscribe({
+            next: response => this.adverts.set(response.data),
+            error: error => console.log("Error on fetching adverts", error),
+        });
+    }
 
-        return this.httpClient.get<IAdvertResponse>(API_ENDPOINTS.adverts.adverts)
-            .pipe(
-                tap(resp => { })
-            )
-            .subscribe({
-                next: response => this.adverts.set(response.data),
-                error: error => console.log("Error on fetching adverts", error),
-            })
+    prevPage() {
+        const currentPage = this.adverts()?.current_page ?? 1;
+
+        if (currentPage <= 1) return;
+
+        this.getAdverts(
+            this.currentFilters,
+            this.currentOrder,
+            currentPage - 1
+        );
+    }
+
+    nextPage() {
+        const current = this.adverts();
+
+        if (!current || current.current_page >= current.last_page) return;
+
+        this.getAdverts(
+            this.currentFilters,
+            this.currentOrder,
+            current.current_page + 1
+        );
     }
 
     createAdvert(id: string) {
