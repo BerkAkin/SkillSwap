@@ -7,8 +7,8 @@ class CacheKeyGeneratorHelper
 
     public static function generateCacheKey(string $prefix, array $params)
     {
-        if ($params['search'] === '') {
-            unset($params['search']);
+        if ($params['category_filter'] === '') {
+            unset($params['category_filter']);
         }
 
         return $prefix . ":" . http_build_query($params);
@@ -16,20 +16,14 @@ class CacheKeyGeneratorHelper
 
     public static function getListParams(): array
     {
-        $allowedSortParams = ['name', 'created_at'];
-
-        $search = strtolower(request()->input('search', ''));
-        $page = intval(request()->input('page', 1));
-        $sort = request()->input('sort', 'name');
-
-        if (!in_array($sort, $allowedSortParams, true)) {
-            $sort = 'name';
-        }
+        $category_filter = intval(request()->query('category_filter', ''));
+        $page = intval(request()->query('page', 1));
+        $order = request()->query('order', 'desc');
 
         return [
-            'search' => $search,
+            'category_filter' => $category_filter,
             'page' => $page,
-            'sort' => $sort,
+            'order' => $order,
         ];
     }
 }
