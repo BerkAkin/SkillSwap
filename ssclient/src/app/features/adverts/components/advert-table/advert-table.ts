@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { IAdvertModel } from '../../models/IAdvertCard';
 import { OfferCard } from '../offer-card/offer-card';
+import { IAdvertDataModel } from '../../models/IAdvertDataModel';
 
 @Component({
   selector: 'app-advert-table',
@@ -9,5 +9,5 @@ import { OfferCard } from '../offer-card/offer-card';
   styleUrl: './advert-table.css',
 })
 export class AdvertTable {
-  data = input<IAdvertModel[] | null>(null);
+  data = input<IAdvertDataModel[] | undefined>(undefined);
 }
