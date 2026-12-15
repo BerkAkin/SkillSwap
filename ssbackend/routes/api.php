@@ -39,17 +39,19 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
     Route::get('/me/adverts', [AdvertController::class, 'myAdverts']); //DONE
     Route::get('/me/adverts/{id}', [AdvertController::class, 'myAdvertDetails']); //DONE
     Route::post('/adverts', [AdvertController::class, 'store']); //DONE
+
     Route::delete('/adverts/{id}', [AdvertController::class, 'destroy']);
 
     //OFFERS
     Route::get('advert/offers', [OfferController::class, 'index']); //DONE
 
-    Route::post('adverts/{advertId}/offers', [OfferController::class, 'store']);
+    Route::post('adverts/{advertId}/offers', [OfferController::class, 'store']); //DONE
     Route::get('/offers/{id}', [OfferController::class, 'show']); //DONE
+    Route::put('/offers/{id}/decide', [OfferController::class, 'decideOffer']); //DONE
+
     Route::delete('/me/offers/{id}', [OfferController::class, 'destroy']);
     Route::get('/me/offers', [OfferController::class, 'myOffers']);
 
-    Route::put('/offers/{id}/decide', [OfferController::class, 'decideOffer']); //DONE
 
     //SKILL AND WISHLIST
     Route::post('/me/skills/{id}', [UserInterestController::class, 'storeSkill']); //DONE
@@ -63,6 +65,7 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
 
     //MEETINGS
     Route::get('/me/meetings', [MeetingController::class, 'index']);
+
     Route::post('/meetings', [MeetingController::class, 'store']); //DONE
     Route::get('/meetings/{offerId}', [MeetingController::class, 'show']); //DONE
     Route::put('/meetings/{id}', [MeetingController::class, 'update']); //DONE
