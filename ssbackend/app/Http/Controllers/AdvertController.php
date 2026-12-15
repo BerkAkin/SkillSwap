@@ -7,7 +7,6 @@ use App\DTOs\AdvertDTOs\StoreDTO;
 use App\Http\Requests\AdvertRequests\StoreRequest;
 use App\Http\Resources\AdvertResource\GetResource;
 use App\Http\Resources\AdvertResource\UserAdvertDetailResource;
-use App\Http\Resources\AdvertResource\UserGetResource;
 use Illuminate\Http\JsonResponse;
 
 class AdvertController extends Controller
@@ -67,7 +66,7 @@ class AdvertController extends Controller
 
         return response()->json([
             'message' => 'Your adverts fetched successfully',
-            'data' => new UserGetResource($result),
+            'data' => new GetResource($result),
         ]);
     }
 
