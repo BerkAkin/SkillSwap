@@ -13,7 +13,7 @@
         </div>
     </div>
     <div class="flex-1 space-y-2">
-        @for(advert of this.userAdvertStateService.userAdvertsResponse()?.data?.adverts; track advert.id){
+        @for(advert of this.userAdvertStateService.userAdvertsResponse()?.data?.data; track advert.id){
         <div class="line-wrapper" (click)="this.advertOffersWFService.workflow(advert)">
             <div class="col-span-3 col-def">
                 <app-info-pill-component [text]="advert.status"
