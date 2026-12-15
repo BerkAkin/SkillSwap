@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { AdvertCreator } from '../../../features/adverts/components/advert-creator/advert-creator';
 import { UserAdvertList } from '../../../features/user/components/user-advert-list/user-advert-list';
 import { UserAdvertService } from '../../../features/user/services/user-advert-service';
 import { UserOfferChat } from '../../../features/user/components/user-offer-chat/user-offer-chat';
@@ -8,7 +7,7 @@ import { UserOfferMeeting } from '../../../features/user/components/user-offer-m
 
 @Component({
   selector: 'app-my-adverts',
-  imports: [AdvertCreator, UserAdvertList, UserAdvertOffers, UserOfferChat, UserOfferMeeting],
+  imports: [UserAdvertList, UserAdvertOffers, UserOfferChat, UserOfferMeeting],
   templateUrl: './user-adverts.html',
   styleUrl: './user-adverts.css',
 })
