@@ -1,7 +1,7 @@
 import { Component, input, signal, Signal } from '@angular/core';
-import { IAdvertModel } from '../../models/IAdvertCard';
 import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
 import { OfferCard } from '../offer-card/offer-card';
+import { IAdvertDataModel } from '../../models/IAdvertDataModel';
 
 @Component({
   selector: 'app-advert-card',
@@ -10,7 +10,8 @@ import { OfferCard } from '../offer-card/offer-card';
   styleUrl: './advert-card.css',
 })
 export class AdvertCard {
-  data = input<IAdvertModel>();
+  data = input<IAdvertDataModel>();
+
   chosenAdvert = signal<string | null>(null);
 
   chooseAdvert(id: string) {
