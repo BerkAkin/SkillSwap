@@ -22,8 +22,7 @@ class SkillService implements ISkillService
 
         return Cache::tags(['skills'])->remember($cacheKey, 300, function () use ($params) {
             $skills = $this->model::
-                where('name', 'ilike', "%{$params['search']}%")
-                ->orderBy($params['sort'])
+                orderBy('created_at', $params['order'])
                 ->skip(($params['page'] - 1) * 1)
                 ->take(20)
                 ->get();
