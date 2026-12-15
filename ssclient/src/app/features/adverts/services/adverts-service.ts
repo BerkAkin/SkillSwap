@@ -4,6 +4,7 @@ import { IAdvertResponse } from '../models/IAdvertResponse';
 import { API_ENDPOINTS } from '../../../core/constants/api-endpoints';
 import { IAdvertModel } from '../models/IAdvertModel';
 import { IAdvertFiltersModel } from '../models/IAdvertFiltersModel';
+import { map, tap } from 'rxjs';
 
 @Injectable({
     providedIn: 'root',
@@ -28,11 +29,22 @@ export class AdvertsService {
                 order: order,
                 page: page,
             }
-        }
-        ).subscribe({
-            next: response => this.adverts.set(response.data),
-            error: error => console.log("Error on fetching adverts", error),
-        });
+        })
+            /* .pipe(
+                map(resp => ({
+                    ...resp,
+                    data: {
+                        ...resp.data,
+                        data: resp.data.data.map(advert => ({
+                            ...advert,
+                            created_at: advert.created_at.split("T")[0].split("-").reverse().join("/")
+                        }))
+                    }
+                })))  ANGULAR PIPE KULLANMAK DAHA İYİ*/
+            .subscribe({
+                next: response => this.adverts.set(response.data),
+                error: error => console.log("Error on fetching adverts", error),
+            });
     }
 
     prevPage() {
@@ -65,5 +77,9 @@ export class AdvertsService {
 
     makeOffer(advertId: string, skillId: string) {
         return this.httpClient.post<{ message: string }>(`${API_ENDPOINTS.adverts.makeOffer(advertId)}`, { skill_id: skillId });
+    }
+
+    convertDate(data: any) {
+
     }
 }
