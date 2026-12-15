@@ -15,18 +15,27 @@ class GetResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'=> $this->id,
-            'status'=>$this->status,
-            'created_at'=> $this->created_at,
-            'user'=>[
-                'id'=>$this->user_id,
-                'name'=>$this->user?->firstname,
-            ],
-            'skill'=>[
-                'id'=>$this->skill_id,
-                'name'=>$this->skill?->name,
-                'description'=>$this->skill?->description,
-            ],
+            'from' => $this->firstItem(),
+            'to' => $this->lastItem(),
+            'total' => $this->total(),
+            'current_page' => $this->currentPage(),
+            'last_page' => $this->lastPage(),
+            'data' => $this->map(function ($advert) {
+                return [
+                    'id' => $advert->id,
+                    'status' => $advert->status,
+                    'created_at' => $advert->created_at,
+                    'user' => [
+                        'id' => $advert->user_id,
+                        'name' => $advert->user?->firstname,
+                    ],
+                    'skill' => [
+                        'id' => $advert->skill_id,
+                        'name' => $advert->skill?->name,
+                        'description' => $advert->skill?->description,
+                    ],
+                ];
+            }),
         ];
     }
 }
