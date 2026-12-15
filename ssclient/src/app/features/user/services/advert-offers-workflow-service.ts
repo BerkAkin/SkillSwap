@@ -3,7 +3,7 @@ import { UserOfferStateService } from '../states/user-offer-state-service';
 import { UserOfferService } from './user-offer-service';
 import { UserAdvertStateService } from '../states/user-advert-state-service';
 import { HttpClient } from '@angular/common/http';
-import { IUserAdvertModel } from '../models/IUserAdvertsModel';
+import { IAdvertDataModel } from '../../adverts/models/IAdvertDataModel';
 
 @Injectable({
     providedIn: 'root'
@@ -17,7 +17,7 @@ export class AdvertOffersWorkflowService {
         public userOfferStateService: UserOfferStateService,
     ) { }
 
-    async workflow(advert: IUserAdvertModel) {
+    async workflow(advert: IAdvertDataModel) {
         await this.userAdvertStateService.selectedAdvertDetails.set(advert);
 
         await this.userOfferService.getOffers()
