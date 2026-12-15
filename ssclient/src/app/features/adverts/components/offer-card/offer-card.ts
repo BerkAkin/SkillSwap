@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
 import { AdvertsService } from '../../services/adverts-service';
-import { SkillService } from '../../../skills/services/skill-service';
 import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
 import { FormsModule } from '@angular/forms';
+import { UserInfoService } from '../../../user/services/user-info-service';
 
 @Component({
   selector: 'app-offer-card',
@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './offer-card.css',
 })
 export class OfferCard {
-  constructor(public advertService: AdvertsService, public skillService: SkillService) { }
+  constructor(public advertService: AdvertsService, public userSkills: UserInfoService) { }
 
   advertId = input<string | null>(null);
   skillId: string | null = "";
