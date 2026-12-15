@@ -19,22 +19,27 @@ class AdvertService implements IAdvertService
 
     public function GetAll(): array
     {
+
         $params = CacheKeyGeneratorHelper::getListParams();
         $cacheKey = CacheKeyGeneratorHelper::generateCacheKey('adverts', $params);
 
-        return Cache::tags(['adverts'])->remember($cacheKey, 300, function () use ($params) {
-            $adverts = $this->model::
-                with(['user:id,firstname', 'skill:id,name,description',])
-                ->whereHas('skill', function ($query) use ($params) {
-                    $query->where('name', 'ilike', "%{$params['search']}%");
-                })
-                ->select(['id', 'user_id', 'skill_id', 'status', 'created_at',])
-                ->skip(($params['page'] - 1) * 1)
-                ->take(2)
-                ->get();
 
-            return GetResource::collection($adverts)->resolve();
-        });
+        $adverts = $this->model::with(['user:id,firstname', 'skill:id,name,description',])
+            ->where('status', StatusTypes::Open);
+
+        if ($params['category_filter']) {
+            $adverts = $adverts->whereHas('skill', function ($query) use ($params) {
+                $query->where('id', $params['category_filter']);
+            });
+        }
+
+        $adverts = $adverts->orderBy('created_at', $params['order'])
+            ->select(['id', 'user_id', 'skill_id', 'status', 'created_at',])
+            ->paginate(12);
+
+        return (new GetResource($adverts))->resolve();
+        /*         return Cache::tags(['adverts'])->remember($cacheKey, 300, function () use ($params) {
+                }); */
     }
 
     public function Find(int $id)
@@ -81,7 +86,7 @@ class AdvertService implements IAdvertService
 
     }
 
-    public function create(StoreDTO $dto): ?Advert
+    public function Create(StoreDTO $dto): ?Advert
     {
         $userId = Auth::id();
 
@@ -122,7 +127,9 @@ class AdvertService implements IAdvertService
     public function myAdverts(): LengthAwarePaginator
     {
         return $this->model::
-            with(['user:id,firstname', 'skill:id,name,description',])->where('user_id', Auth::id())->paginate(1);
+            with(['user:id,firstname', 'skill:id,name,description',])
+            ->where('user_id', Auth::id())
+            ->paginate(3);
     }
 
     public function myAdvertDetails(int $id)
