@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { UserInfoService } from '../../services/user-info-service';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
+import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
+import { UserInfoService } from '../../../services/user-info-service';
 
 type EditableKey = 'firstname' | 'lastname' | 'email' | 'phone_number';
 

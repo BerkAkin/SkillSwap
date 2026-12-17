@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { UserInfoService } from '../../services/user-info-service';
-import { AchievementService } from '../../../achievements/services/achievement-service';
-import { TooltipDirective } from '../../../../core/directives/tooltip.directive';
 import { NgOptimizedImage } from '@angular/common';
+import { TooltipDirective } from '../../../../../core/directives/tooltip.directive';
+import { UserInfoService } from '../../../services/user-info-service';
+import { AchievementService } from '../../../../achievements/services/achievement-service';
 
 @Component({
   selector: 'app-user-achievements',

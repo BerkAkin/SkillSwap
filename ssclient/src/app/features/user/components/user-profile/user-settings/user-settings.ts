@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { UserInfoService } from '../../services/user-info-service';
-import { SettingsService } from '../../../settings/services/settings-service';
 import { HttpClient } from '@angular/common/http';
-import { API_ENDPOINTS } from '../../../../core/constants/api-endpoints';
 import { tap } from 'rxjs';
+import { UserInfoService } from '../../../services/user-info-service';
+import { SettingsService } from '../../../../settings/services/settings-service';
+import { API_ENDPOINTS } from '../../../../../core/constants/api-endpoints';
 
 @Component({
   selector: 'app-user-settings',

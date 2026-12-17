@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { UserInfoService } from '../../services/user-info-service';
-import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
 import { HttpClient } from '@angular/common/http';
-import { API_ENDPOINTS } from '../../../../core/constants/api-endpoints';
 import { tap } from 'rxjs';
 import { FormsModule } from '@angular/forms';
-import { IUserDataResponseModel } from '../../models/IUserDataResponseModel';
+import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
+import { UserInfoService } from '../../../services/user-info-service';
+import { IUserDataResponseModel } from '../../../models/IUserDataResponseModel';
+import { API_ENDPOINTS } from '../../../../../core/constants/api-endpoints';
 
 @Component({
   selector: 'app-user-socials',

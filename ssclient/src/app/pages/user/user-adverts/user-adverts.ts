@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { UserAdvertList } from '../../../features/user/components/user-advert-list/user-advert-list';
 import { UserAdvertService } from '../../../features/user/services/user-advert-service';
-import { UserOfferChat } from '../../../features/user/components/user-offer-chat/user-offer-chat';
-import { UserAdvertOffers } from '../../../features/user/components/user-advert-offers/user-advert-offers';
-import { UserOfferMeeting } from '../../../features/user/components/user-offer-meeting/user-offer-meeting';
+import { UserAdvertOffers } from '../../../features/user/components/user-adverts/user-advert-offers/user-advert-offers';
+import { UserAdvertList } from '../../../features/user/components/user-adverts/user-advert-list/user-advert-list';
+import { UserOfferChat } from '../../../features/user/components/user-adverts/user-offer-chat/user-offer-chat';
+import { UserOfferMeeting } from '../../../features/user/components/user-adverts/user-offer-meeting/user-offer-meeting';
 
 @Component({
   selector: 'app-my-adverts',

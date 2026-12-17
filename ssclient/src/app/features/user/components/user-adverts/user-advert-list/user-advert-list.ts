@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { InfoPillComponent } from '../../../general/components/info-pill-component/info-pill-component';
 import { DatePipe } from '@angular/common';
-import { UserAdvertStateService } from '../../states/user-advert-state-service';
-import { UserAdvertService } from '../../services/user-advert-service';
-import { AdvertOffersWorkflowService } from '../../services/advert-offers-workflow-service';
+import { UserAdvertStateService } from '../../../states/user-advert-state-service';
+import { UserAdvertService } from '../../../services/user-advert-service';
+import { AdvertOffersWorkflowService } from '../../../services/advert-offers-workflow-service';
+import { InfoPillComponent } from '../../../../general/components/info-pill-component/info-pill-component';
 
 @Component({
   selector: 'app-user-advert-list',

@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { UserMeetingsService } from '../../services/user-meetings-service';
 import { FormsModule } from '@angular/forms';
-import { UserOfferStateService } from '../../states/user-offer-state-service';
-import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
-import { MeetingTypesService } from '../../../meetings/services/meeting-types-service';
-import { UserMeetingStateService } from '../../states/user-meeting-state-service';
+import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
+import { UserMeetingsService } from '../../../services/user-meetings-service';
+import { UserOfferStateService } from '../../../states/user-offer-state-service';
+import { MeetingTypesService } from '../../../../meetings/services/meeting-types-service';
+import { UserMeetingStateService } from '../../../states/user-meeting-state-service';
 
 @Component({
   selector: 'app-user-offer-meeting',

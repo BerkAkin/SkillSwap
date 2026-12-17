@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
-import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
-import { ModalControlService } from '../../../general/services/modal-control-service';
-import { ConfirmationDialog } from '../../../general/components/confirmation-dialog/confirmation-dialog';
-import { PasswordResetDialog } from '../../../general/components/password-reset-dialog/password-reset-dialog';
+import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
+import { ModalControlService } from '../../../../general/services/modal-control-service';
+import { ConfirmationDialog } from '../../../../general/components/confirmation-dialog/confirmation-dialog';
+import { PasswordResetDialog } from '../../../../general/components/password-reset-dialog/password-reset-dialog';
+
 
 
 @Component({

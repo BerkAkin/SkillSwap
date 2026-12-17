@@ -1,11 +1,11 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { UserChatService } from '../../services/user-chat-service';
-import { ChatBubble } from '../../../general/components/chat-bubble/chat-bubble';
 import { FormsModule } from '@angular/forms';
-import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
-import { IChatMessageModel } from '../../models/IChatMessageModel';
-import { UserChatStateService } from '../../states/user-chat-state-service';
-import { UserOfferStateService } from '../../states/user-offer-state-service';
+import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
+import { ChatBubble } from '../../../../general/components/chat-bubble/chat-bubble';
+import { UserChatService } from '../../../services/user-chat-service';
+import { UserChatStateService } from '../../../states/user-chat-state-service';
+import { UserOfferStateService } from '../../../states/user-offer-state-service';
+import { IChatMessageModel } from '../../../models/IChatMessageModel';
 
 @Component({
   selector: 'app-user-offer-chat',

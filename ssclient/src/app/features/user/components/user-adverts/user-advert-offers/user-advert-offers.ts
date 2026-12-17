@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { UserOfferService } from '../../services/user-offer-service';
-import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
-import { UserAdvertStateService } from '../../states/user-advert-state-service';
-import { UserOfferStateService } from '../../states/user-offer-state-service';
-import { OfferChatWorkflowService } from '../../services/offer-chat-workflow-service';
-import { IUserAdvertOffersModel } from '../../models/IUserAdvertOffersModel';
+import { UserOfferService } from '../../../services/user-offer-service';
+import { UserOfferStateService } from '../../../states/user-offer-state-service';
+import { UserAdvertStateService } from '../../../states/user-advert-state-service';
+import { OfferChatWorkflowService } from '../../../services/offer-chat-workflow-service';
+import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
+import { IUserAdvertOffersModel } from '../../../models/IUserAdvertOffersModel';
 
 @Component({
   selector: 'app-user-advert-offers',
