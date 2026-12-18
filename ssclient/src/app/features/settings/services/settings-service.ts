@@ -21,7 +21,7 @@ export class SettingsService {
                 tap(() => { })
             )
             .subscribe({
-                next: (response) => { console.log(response.data); this.settings.set(response.data) },
+                next: (response) => this.settings.set(response.data),
                 error: (error) => console.log('an error has occured while loading settings: ', error)
             })
     }
