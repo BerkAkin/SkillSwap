@@ -96,7 +96,7 @@ class OfferService implements IOfferService
     public function myOffers(): LengthAwarePaginator
     {
         $offers = Offer::where('user_id', Auth::id())
-            ->with(['skill:id,name', 'user:id,firstname,lastname'])
+            ->with(['skill:id,name', 'user:id,firstname,lastname', 'advert:id,user_id'])
             ->paginate(1);
         return $offers;
     }
