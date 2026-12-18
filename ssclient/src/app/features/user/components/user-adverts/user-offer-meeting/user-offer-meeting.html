@@ -14,7 +14,7 @@
         <div class="col-span-6 flex flex-col">
             <small class="text-start py-1">Meeting Type</small>
             <select class="schedule-inputs" [(ngModel)]="scheduledMeetingPlace" name="meetingType">
-                <option value="" selected>Select Type</option>
+                <option value="">Select Type</option>
                 @for(meetingTypes of meetingTypesService.meetingTypes(); track $index) {
                 <option [value]="meetingTypes.id">
                     {{meetingTypes.name}}
@@ -61,7 +61,7 @@
     @else{
     <div class="h-full flex items-center justify-center border border-gray-300 border-dashed">
         <p class="text-gray-400 text-sm p-2">
-            Select an offer to schedule a meeting or see meeting details
+            Select an offer to see details
         </p>
     </div>
 
