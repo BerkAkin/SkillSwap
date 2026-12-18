@@ -4,12 +4,12 @@
             <p class="text-gray-700 text-xl font-rubik font-semibold">Your Adverts</p>
         </div>
         <div class="col-span-4 flex items-center justify-end space-x-1">
-            <button class="page-button" (click)="this.userAdvertService.previousPage()">🡰</button>
+            <button class="page-button" (click)="onPageChange()">🡰</button>
             <p class="text-gray-700 font-semibold font-rubik text-sm">
                 {{this.userAdvertStateService.userAdvertsResponse()?.data?.current_page}}
                 /{{this.userAdvertStateService.userAdvertsResponse()?.data?.last_page}}
             </p>
-            <button class="page-button" (click)="this.userAdvertService.nextPage()">🡲</button>
+            <button class="page-button" (click)="onPageChange('next')">🡲</button>
         </div>
     </div>
     @if(userAdvertStateService.userAdvertsResponse()?.data?.data; as adverts){
@@ -20,11 +20,16 @@
                 <app-info-pill-component [text]="advert.status"
                     [colorScheme]="advert.status==='open' ? 'orange' : 'gray'" />
             </div>
-            <div class="col-span-6 col-def ">
-                <p class="text-sm text-gray-700 font-rubik">{{advert.skill.name}}</p>
+            <div class="col-span-4 col-def ">
+                <p class="text-xs text-gray-700 font-rubik whitespace-nowrap text-ellipsis overflow-hidden">
+                    {{advert.skill.name}}</p>
             </div>
             <div class="col-span-3 col-def">
-                <p class="text-sm text-gray-400">{{ advert.created_at | date:'dd.MM.yyyy'}}</p>
+                <p class="text-xs text-gray-400">{{ advert.created_at | date:'dd.MM.yyyy'}}</p>
+            </div>
+            <div class="col-span-2 col-def">
+                <app-clickable-component class="text-xs"
+                    [properties]="{type:'button', colorScheme:'red', text:'X', btnFn:onDeleteAdvert.bind(this,advert.id)}" />
             </div>
         </div>
         }
