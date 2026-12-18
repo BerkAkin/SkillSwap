@@ -49,8 +49,8 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
     Route::get('/offers/{id}', [OfferController::class, 'show']); //DONE
     Route::put('/offers/{id}/decide', [OfferController::class, 'decideOffer']); //DONE
 
-    Route::delete('/me/offers/{id}', [OfferController::class, 'destroy']);
-    Route::get('/me/offers', [OfferController::class, 'myOffers']);
+    Route::delete('/me/offers/{id}', [OfferController::class, 'destroy']);//DONE
+    Route::get('/me/offers', [OfferController::class, 'myOffers']); //DONE
 
 
     //SKILL AND WISHLIST
