@@ -15,6 +15,6 @@ interface IOfferService
     public function showOffer(int $id): Offer;
     public function makeOffer(StoreDTO $DTO): Offer;
     public function cancelOffer(int $id): Offer;
-    public function myOffers(): Collection;
+    public function myOffers(): LengthAwarePaginator;
     public function decideOffer(DecideDTO $dto): Offer;
 }
