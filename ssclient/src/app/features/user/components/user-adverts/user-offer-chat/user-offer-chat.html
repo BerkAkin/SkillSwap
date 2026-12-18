@@ -1,10 +1,10 @@
-<div class="min-h-[600px] flex flex-col">
+<div class="h-[500px] min-h-[500px] flex flex-col">
     <div class="h-10 shrink-0 flex items-center justify-start">
         <p class="text-gray-700 text-xl font-rubik font-semibold">
             Offer Chat
         </p>
     </div>
-    <div class="flex-1">
+    <div class="flex-1 min-h-0">
         @if(!userChatStateService.chat()?.response?.messages) {
         <div class="text-center border border-gray-300 border-dashed">
             <p class="text-gray-400 text-sm p-2">
@@ -13,13 +13,15 @@
         </div>
         }
         @else {
-        <div class="flex-1 border border-gray-300">
+        <div class=" border border-gray-300 h-full  flex flex-col">
             <div class="shrink-0 h-10 p-4 flex justify-between border-b border-gray-300 items-center">
-                <p class="text-gray-700  font-semibold">
+                <p class="text-gray-700 text-sm font-semibold">
                     {{this.userOfferStateService.selectedOfferDetails()!.offer_user?.username }} -
                     {{this.userOfferStateService.selectedOfferDetails()!.offer_skill?.name }}
                 </p>
-                <p class="text-gray-700  font-semibold">
+                <p class="text-sm font-semibold"
+                    [ngClass]="userOfferStateService.selectedOfferDetails()?.status==='accepted'? 'text-orange-500': 
+                                    userOfferStateService.selectedOfferDetails()?.status==='scheduled'? 'text-sky-500':'text-gray-700'">
                     {{this.userOfferStateService.selectedOfferDetails()!.status }}
                 </p>
             </div>

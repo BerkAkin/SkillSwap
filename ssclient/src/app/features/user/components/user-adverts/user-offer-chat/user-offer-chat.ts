@@ -6,10 +6,11 @@ import { UserChatService } from '../../../services/user-chat-service';
 import { UserChatStateService } from '../../../states/user-chat-state-service';
 import { UserOfferStateService } from '../../../states/user-offer-state-service';
 import { IChatMessageModel } from '../../../models/IChatMessageModel';
+import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-user-offer-chat',
-  imports: [ChatBubble, FormsModule, ClickableComponent],
+  imports: [ChatBubble, FormsModule, ClickableComponent, NgClass],
   templateUrl: './user-offer-chat.html',
   styleUrl: './user-offer-chat.css',
 })
