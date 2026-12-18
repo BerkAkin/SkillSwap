@@ -28,15 +28,6 @@ class MeetingController extends Controller
         ], 201);
     }
 
-    public function index()
-    {
-        $result = $this->service->GetAll();
-        return response()->json([
-            'message' => 'Meetings fetched successfully',
-            'data' => GetResource::collection($result)
-        ], 200);
-    }
-
 
     public function update(UpdateRequest $request, int $id)
     {

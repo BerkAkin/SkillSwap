@@ -21,6 +21,8 @@ Route::middleware('throttle:general')->group(function () {
     Route::get('/adverts/{id}', [AdvertController::class, 'show']); //DONE
     Route::post('/register', [AuthController::class, 'register']); //DONE
     Route::post('/login', [AuthController::class, 'login']); //DONE
+    Route::get('/skills/{id}', [SkillController::class, 'show']); //DONE
+
 });
 
 Route::get('/meetings/types', [MeetingController::class, 'meetingTypes']);
@@ -39,19 +41,15 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
     Route::get('/me/adverts', [AdvertController::class, 'myAdverts']); //DONE
     Route::get('/me/adverts/{id}', [AdvertController::class, 'myAdvertDetails']); //DONE
     Route::post('/adverts', [AdvertController::class, 'store']); //DONE
-
     Route::delete('/adverts/{id}', [AdvertController::class, 'destroy']);
 
     //OFFERS
     Route::get('advert/offers', [OfferController::class, 'index']); //DONE
-
     Route::post('adverts/{advertId}/offers', [OfferController::class, 'store']); //DONE
     Route::get('/offers/{id}', [OfferController::class, 'show']); //DONE
     Route::put('/offers/{id}/decide', [OfferController::class, 'decideOffer']); //DONE
-
     Route::delete('/me/offers/{id}', [OfferController::class, 'destroy']);//DONE
     Route::get('/me/offers', [OfferController::class, 'myOffers']); //DONE
-
 
     //SKILL AND WISHLIST
     Route::post('/me/skills/{id}', [UserInterestController::class, 'storeSkill']); //DONE
@@ -64,18 +62,18 @@ Route::middleware(['auth:sanctum', 'throttle:general'])->group(function () {
     Route::post('/chats/{chatId}', [ChatController::class, 'sendMessage']); //DONE
 
     //MEETINGS
-    Route::get('/me/meetings', [MeetingController::class, 'index']);
-
     Route::post('/meetings', [MeetingController::class, 'store']); //DONE
     Route::get('/meetings/{offerId}', [MeetingController::class, 'show']); //DONE
     Route::put('/meetings/{id}', [MeetingController::class, 'update']); //DONE
 
 });
 
-Route::get('/skills/{id}', [SkillController::class, 'show']);
+
+
 
 //ADMIN CRUD OPS
 Route::middleware(['auth:sanctum', 'role:admin', 'throttle:admin'])->group(function () {
+
     Route::post('/skills', [SkillController::class, 'store']);
     Route::put('/skills/{id}', [SkillController::class, 'update']);
     Route::delete('/skills/{id}', [SkillController::class, 'destroy']);
@@ -97,6 +95,5 @@ Route::middleware(['auth:sanctum', 'role:admin', 'throttle:admin'])->group(funct
     Route::post('/settings', [SettingController::class, 'store']);
     Route::put('/settings/{id}', [SettingController::class, 'update']);
     Route::delete('/settings/{id}', [SettingController::class, 'destroy']);
-
 
 });
