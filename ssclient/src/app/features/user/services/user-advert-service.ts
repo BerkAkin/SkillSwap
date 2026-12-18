@@ -13,34 +13,11 @@ export class UserAdvertService {
     ) { }
 
     public loadAdverts(page: number = 1) {
-        this.httpClient.get<IUserAdvertResponseModel>(`${API_ENDPOINTS.me.adverts}?page=${page}`)
-            .subscribe({
-                next: response => this.userAdvertStateService.userAdvertsResponse.set(response),
-                error: err => console.log(err)
-            });
+        return this.httpClient.get<IUserAdvertResponseModel>(`${API_ENDPOINTS.me.adverts}?page=${page}`)
     }
 
-    public nextPage() {
-        const response = this.userAdvertStateService.userAdvertsResponse();
-        if (!response) return;
-
-        const currentPage = response.data.current_page;
-        const lastPage = response.data.last_page;
-
-        if (currentPage < lastPage) {
-            this.loadAdverts(currentPage + 1);
-        }
-    }
-
-    public previousPage() {
-        const response = this.userAdvertStateService.userAdvertsResponse();
-        if (!response) return;
-
-        const currentPage = response.data.current_page;
-
-        if (currentPage > 1) {
-            this.loadAdverts(currentPage - 1);
-        }
+    public deleteAdvert(id: string) {
+        return this.httpClient.delete(API_ENDPOINTS.adverts.deleteAdvert(id));
     }
 
 }
