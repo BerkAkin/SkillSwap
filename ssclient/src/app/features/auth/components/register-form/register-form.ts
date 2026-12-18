@@ -32,11 +32,9 @@ export class RegisterForm {
 
     this.authService.register({ firstname, lastname, phone_number, email, password, gender }).subscribe({
       next: (response: IRegisterResponse) => {
-        console.log(response)
         localStorage.setItem("ss-access-token", response.data.token);
-
       },
-      error: (error) => { console.log('error', error) },
+      error: error => console.log('error', error),
     });
   }
 }
