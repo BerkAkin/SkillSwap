@@ -15,7 +15,7 @@ export class UserAdvertService {
     public loadAdverts(page: number = 1) {
         this.httpClient.get<IUserAdvertResponseModel>(`${API_ENDPOINTS.me.adverts}?page=${page}`)
             .subscribe({
-                next: response => { this.userAdvertStateService.userAdvertsResponse.set(response), console.log("Adverts :", response) },
+                next: response => this.userAdvertStateService.userAdvertsResponse.set(response),
                 error: err => console.log(err)
             });
     }
