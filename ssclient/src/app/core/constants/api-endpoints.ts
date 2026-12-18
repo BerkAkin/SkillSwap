@@ -7,6 +7,7 @@ export const API_ENDPOINTS = {
     },
     adverts: {
         adverts: `${environment.apiUrl}/adverts`, //hem get hem post
+        deleteAdvert: (id: string) => `${environment.apiUrl}/adverts/${id}`,
         offers: `${environment.apiUrl}/advert/offers`,
         makeOffer: (id: string) => `${environment.apiUrl}/adverts/${id}/offers`,
     },
