@@ -31,7 +31,7 @@ export class UserMeetingsService {
         return this.httpClient.get<IMeetingResponseModel>
             (`${API_ENDPOINTS.meetings.meeting}/${this.userOfferStateService.selectedOfferDetails()?.id}`)
             .subscribe({
-                next: resp => { this.userMeetingStateService.selectedMeeting.set(resp); console.log(resp) },
+                next: resp => { this.userMeetingStateService.selectedMeeting.set(resp); console.log(resp, "meetinggs") },
                 error: error => console.log(error),
             });
     }
