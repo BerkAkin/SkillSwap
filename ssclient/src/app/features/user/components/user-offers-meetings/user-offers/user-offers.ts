@@ -22,7 +22,7 @@ export class UserOffers implements OnInit {
   ngOnInit() {
     this.OfferService.LoadOffers()
       .subscribe({
-        next: resp => this.OfferStateService.myOffers.set(resp),
+        next: resp => { this.OfferStateService.myOffers.set(resp); console.log(resp) },
         error: err => console.log(err),
       });
   }

@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { UserAdvertService } from '../../../features/user/services/user-advert-service';
+import { Component } from '@angular/core';
 import { UserAdvertOffers } from '../../../features/user/components/user-adverts/user-advert-offers/user-advert-offers';
 import { UserAdvertList } from '../../../features/user/components/user-adverts/user-advert-list/user-advert-list';
 import { UserOfferChat } from '../../../features/user/components/user-adverts/user-offer-chat/user-offer-chat';
@@ -11,13 +10,5 @@ import { UserOfferMeeting } from '../../../features/user/components/user-adverts
   templateUrl: './user-adverts.html',
   styleUrl: './user-adverts.css',
 })
-export class UserAdverts implements OnInit {
-  constructor(
-    public userAdvertService: UserAdvertService
-  ) { }
-
-  ngOnInit() {
-    this.userAdvertService.loadAdverts();
-  }
-
+export class UserAdverts {
 }
