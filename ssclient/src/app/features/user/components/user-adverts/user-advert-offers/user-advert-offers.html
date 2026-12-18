@@ -58,16 +58,16 @@
             @if (this.userOfferStateService.offersResponse(); as response) {
             <div class="col-span-4 flex items-center justify-end space-x-1 font-rubik font-semibold ">
                 <button class="page-button" (click)="this.userOfferService.previousPage()"
-                    [disabled]="response.offers.current_page <= 1">
+                    [disabled]="response.data.current_page <= 1">
                     🡰
                 </button>
 
                 <p class="text-gray-700   text-sm">
-                    {{ response.offers.current_page }}/{{ response.offers.last_page }}
+                    {{ response.data.current_page }}/{{ response.data.last_page }}
                 </p>
 
                 <button class="page-button" (click)="this.userOfferService.nextPage()"
-                    [disabled]="response.offers.current_page >= response.offers.last_page">
+                    [disabled]="response.data.current_page >= response.data.last_page">
                     🡲
                 </button>
             </div>
@@ -101,7 +101,7 @@
 
             @if (this.userOfferStateService.offersResponse(); as response) {
 
-            @for (offer of response.offers.data; track offer.id) {
+            @for (offer of response.data.data; track offer.id) {
             <div class="line-wrapper">
 
                 <div class="col-span-3 col-def">
@@ -145,7 +145,7 @@
             </div>
             }
 
-            @if (response.offers.data.length === 0) {
+            @if (response.data.data.length === 0) {
             <div class="text-center py-6 border border-gray-300 border-dashed">
                 <p class="text-gray-400  text-sm ">
                     No offers found for this advert
