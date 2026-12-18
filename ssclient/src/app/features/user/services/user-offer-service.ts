@@ -31,8 +31,8 @@ export class UserOfferService {
         const response = this.userOfferStateService.offersResponse();
         if (!response) return;
 
-        const currentPage = response.offers.current_page;
-        const lastPage = response.offers.last_page;
+        const currentPage = response.data.current_page;
+        const lastPage = response.data.last_page;
 
         if (currentPage < lastPage) {
             this.changeOfferPage(currentPage + 1);
@@ -43,7 +43,7 @@ export class UserOfferService {
         const response = this.userOfferStateService.offersResponse();
         if (!response) return;
 
-        const currentPage = response.offers.current_page;
+        const currentPage = response.data.current_page;
 
         if (currentPage > 1) {
             this.changeOfferPage(currentPage - 1);
