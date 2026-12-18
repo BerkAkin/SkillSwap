@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\OfferResources;
 
+use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -12,6 +13,7 @@ class GetResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'is_you' => $this->advert->user_id === Auth::id(),
             'offer_user' => [
                 'id' => $this->user->id,
                 'username' => $this->user->firstname . " " . $this->user->lastname,
