@@ -9,7 +9,6 @@ use App\Enums\StatusTypes;
 use App\Models\Chat;
 use App\Models\Offer;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -21,9 +20,13 @@ class OfferService implements IOfferService
 
     public function getAllOffers(): LengthAwarePaginator
     {
-        return Offer::where('advert_id', request()->query('advertId', 1))->whereHas('advert', function ($query) {
-            return $query->where('user_id', Auth::id());
-        })->with(['user:id,firstname', 'skill:id,name,description'])->paginate(1);
+        return Offer::
+            where('advert_id', request()->query('advertId', 1))
+            ->whereHas('advert', function ($query) {
+                return $query->where('user_id', Auth::id());
+            })
+            ->with(['user:id,firstname', 'skill:id,name,description'])
+            ->paginate(1);
     }
 
 
@@ -56,7 +59,6 @@ class OfferService implements IOfferService
     {
         $offer = Offer::where('user_id', Auth::id())->findOrFail($id);
         $offer->delete();
-        return $offer;
     }
 
 
@@ -87,14 +89,15 @@ class OfferService implements IOfferService
                     'status' => StatusTypes::Accepted,
                 ]);
             }
-
             return $offer;
         });
     }
 
-    public function myOffers(): Collection
+    public function myOffers(): LengthAwarePaginator
     {
-        $offers = Offer::where('user_id', Auth::id())->with('advert')->get();
+        $offers = Offer::where('user_id', Auth::id())
+            ->with(['skill:id,name', 'user:id,firstname,lastname'])
+            ->paginate(1);
         return $offers;
     }
 }
