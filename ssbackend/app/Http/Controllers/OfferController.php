@@ -23,7 +23,7 @@ class OfferController extends Controller
         $result = $this->service->getAllOffers();
         return response()->json([
             'message' => 'Offers Fetched Successfully',
-            'offers' => new UserAdvertOffersGetResource($result),
+            'data' => new UserAdvertOffersGetResource($result),
         ], 200);
     }
 
@@ -48,10 +48,9 @@ class OfferController extends Controller
 
     public function destroy(int $id)
     {
-        $result = $this->service->cancelOffer($id);
+        $this->service->cancelOffer($id);
         return response()->json([
             'message' => 'Offer has been cancelled',
-            'data' => $result,
         ], 201);
     }
 
@@ -71,7 +70,7 @@ class OfferController extends Controller
         $result = $this->service->myOffers();
         return response()->json([
             'message' => 'Your offers fetched successfully',
-            'data' => GetResource::collection($result),
+            'data' => new UserAdvertOffersGetResource($result)
         ], 200);
     }
 }
