@@ -5,7 +5,7 @@
         </p>
     </div>
     @if(userOfferStateService.selectedOfferDetails(); as detail){
-    @if(detail.status==="accepted"){
+    @if(detail.status==="accepted" && detail.is_you){
     <div class="grid grid-cols-12 gap-2 p-2 border border-gray-300">
         <div class="col-span-6 flex flex-col">
             <small class="text-start py-1">Date and Time</small>
