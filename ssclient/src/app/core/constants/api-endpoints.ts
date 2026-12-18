@@ -11,6 +11,8 @@ export const API_ENDPOINTS = {
         makeOffer: (id: string) => `${environment.apiUrl}/adverts/${id}/offers`,
     },
     offers: {
+        myOffers: `${environment.apiUrl}/me/offers`,
+        deleteOffer: (id: number) => `${environment.apiUrl}/me/offers/${id}`,
         decideOffer: (id: number) => `${environment.apiUrl}/offers/${id}/decide`,
     },
     chat: {
