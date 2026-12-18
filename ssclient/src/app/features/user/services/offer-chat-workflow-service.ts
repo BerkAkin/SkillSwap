@@ -16,9 +16,9 @@ export class OfferChatWorkflowService {
     ) { }
 
     async workflow(offer: IUserAdvertOffersModel) {
-        await this.userOfferStateService.selectedOfferDetails.set(offer);
-        await this.userChatService.clearChatWindow();
-        await this.userChatService.getMessages();
+        this.userOfferStateService.selectedOfferDetails.set(offer);
+        this.userChatService.clearChatWindow();
+        this.userChatService.getMessages();
         if (this.userOfferStateService.selectedOfferDetails()?.status === "scheduled") {
             this.userMeetingService.getMeetingDetails();
         }
