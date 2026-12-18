@@ -1,20 +1,59 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { UserAdvertStateService } from '../../../states/user-advert-state-service';
 import { UserAdvertService } from '../../../services/user-advert-service';
 import { AdvertOffersWorkflowService } from '../../../services/advert-offers-workflow-service';
 import { InfoPillComponent } from '../../../../general/components/info-pill-component/info-pill-component';
+import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
 
 @Component({
   selector: 'app-user-advert-list',
-  imports: [InfoPillComponent, DatePipe],
+  imports: [InfoPillComponent, DatePipe, ClickableComponent],
   templateUrl: './user-advert-list.html',
   styleUrl: './user-advert-list.css',
 })
-export class UserAdvertList {
+export class UserAdvertList implements OnInit {
   constructor(
     public userAdvertStateService: UserAdvertStateService,
     public userAdvertService: UserAdvertService,
     public advertOffersWFService: AdvertOffersWorkflowService,
   ) { }
+
+  ngOnInit(): void {
+    this.userAdvertService.loadAdverts()
+      .subscribe({
+        next: response => this.userAdvertStateService.userAdvertsResponse.set(response),
+        error: err => console.log(err)
+      });
+  }
+
+  onPageChange(param?: 'next') {
+    let query;
+    let currentPage = this.userAdvertStateService.userAdvertsResponse()?.data.current_page ?? 1;
+    let lastPage = this.userAdvertStateService.userAdvertsResponse()?.data.last_page ?? 1;
+
+    if (param) {
+      if (currentPage < lastPage)
+        query = this.userAdvertService.loadAdverts(currentPage + 1);
+    }
+    else {
+      if (currentPage > 1)
+        query = this.userAdvertService.loadAdverts(currentPage - 1);
+    }
+
+    return query?.subscribe({
+      next: resp => this.userAdvertStateService.userAdvertsResponse.set(resp),
+      error: err => console.log(err)
+    })
+  }
+
+  onDeleteAdvert(id: string) {
+    this.userAdvertService.deleteAdvert(id)
+      .subscribe({
+        next: response => console.log(response),
+        error: err => console.log(err)
+      });
+  }
+
+
 }
