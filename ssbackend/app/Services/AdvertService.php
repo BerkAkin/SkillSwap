@@ -119,7 +119,9 @@ class AdvertService implements IAdvertService
 
     public function Destroy(int $id)
     {
-        $this->model::where('id', $id)->where('user_id', Auth::id())->delete();
+        $this->model::
+            where('id', $id)
+            ->where('user_id', Auth::id())->delete();
         Cache::forget("advert:{$id}");
         Cache::tags(['adverts'])->flush();
     }
