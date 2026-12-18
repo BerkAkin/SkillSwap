@@ -18,9 +18,8 @@ export class AdvertOffersWorkflowService {
     ) { }
 
     async workflow(advert: IAdvertDataModel) {
-        await this.userAdvertStateService.selectedAdvertDetails.set(advert);
-
-        await this.userOfferService.getOffers()
+        this.userAdvertStateService.selectedAdvertDetails.set(advert);
+        this.userOfferService.getOffers()
             .subscribe({
                 next: (response) => this.userOfferStateService.offersResponse.set(response),
                 error: (error) => console.log("an error has occured while getting the offers: ", error)
