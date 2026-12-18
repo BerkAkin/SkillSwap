@@ -21,7 +21,7 @@ export class UserOfferMeeting {
   ) { }
 
   scheduledMeetingDate: string | null = null;
-  scheduledMeetingPlace: number | null = null;
+  scheduledMeetingPlace: number | null = 1;
 
   onScheduleMeeting() {
     this.userMeetingService.scheduleMeeting(this.scheduledMeetingDate!, this.scheduledMeetingPlace!)
@@ -35,7 +35,7 @@ export class UserOfferMeeting {
     this.userMeetingService.decideMeetingResult(decision)
       .subscribe({
         next: resp => console.log(resp),
-        error: err => { console.log(err); console.log(decision) }
+        error: err => console.log(err)
       });
   }
 }
