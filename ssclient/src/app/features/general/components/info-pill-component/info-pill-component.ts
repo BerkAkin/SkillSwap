@@ -11,7 +11,7 @@ export class InfoPillComponent {
   text = input<string | null>(null);
   colorScheme = input.required<'orange' | 'gray'>();
 
-  defaultStyle = `text-sm font-rubik px-2 py-1 text-white font-semibold`
+  defaultStyle = `text-xs font-rubik px-2 py-1 text-white font-semibold`
 
   getColorScheme = () => ({
     'orange': `bg-orange-500 ${this.defaultStyle}`,
