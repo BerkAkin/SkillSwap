@@ -7,6 +7,7 @@ import { map } from 'rxjs';
 import { UserChatStateService } from '../states/user-chat-state-service';
 import { UserAdvertStateService } from '../states/user-advert-state-service';
 import { UserOfferStateService } from '../states/user-offer-state-service';
+import { ReverbService } from '../../../core/services/reverb-service';
 
 @Injectable({ providedIn: 'root' })
 export class UserChatService {
@@ -16,7 +17,7 @@ export class UserChatService {
         public userChatStateService: UserChatStateService,
         public userAdvertStateService: UserAdvertStateService,
         public userOfferStateService: UserOfferStateService,
-
+        private reverbService: ReverbService,
     ) { }
 
     getMessages(page: number = 1) {
@@ -44,8 +45,11 @@ export class UserChatService {
                                     ...rsp.response.messages, ...current?.response?.messages || []
                                 ]
                             }
-                        }
-                    ));
+                        }));
+                    this.reverbService.listenLiveChat(rsp.response.id).listen('.live-chat', (event: any) => {
+                        this.addNewMessageToChatWindow(event)
+                    })
+
                 },
                 error: (error: any) => {
                     console.error('Error fetching chat messages:', error);
@@ -55,7 +59,12 @@ export class UserChatService {
 
     sendMessage(message: string,) {
         return this.httpClient.
-            post(`${API_ENDPOINTS.chat.chat}/${this.userChatStateService.chat()!.response.id}`, { message: message })
+            post(`${API_ENDPOINTS.chat.chat}/${this.userChatStateService.chat()!.response.id}`, { message: message },
+                {
+                    headers: {
+                        'X-Socket-ID': this.reverbService.socketId(),
+                    }
+                })
     }
 
     addNewMessageToChatWindow(message: IChatMessageModel) {
