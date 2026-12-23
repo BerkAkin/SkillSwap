@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Contracts\IChatService;
 use App\DTOs\ChatDTOs\StoreDTO;
 use App\Enums\StatusTypes;
-use App\Events\MessageSent;
+use App\Events\ChatMessageSendEvent;
 use App\Models\Chat;
 use App\Models\Message;
 
@@ -47,6 +47,7 @@ class ChatService implements IChatService
     public function Create(StoreDTO $DTO): ?Message
     {
         $loggedInUser = Auth::id();
+
         $chat = Chat::where('id', $DTO->chatId)
             ->where(function ($query) use ($loggedInUser) {
                 $query->where('adverter_user_id', $loggedInUser)
@@ -62,12 +63,15 @@ class ChatService implements IChatService
             throw new \Exception('Conversation closed');
         }
 
+
+
         $message = Message::create([
             'user_id' => $loggedInUser,
             'chat_id' => $DTO->chatId,
             'message' => $DTO->message,
         ]);
-        broadcast(new MessageSent($message))->toOthers();
+
+        broadcast(new ChatMessageSendEvent($DTO->message, $chat->id))->toOthers();
         return $message;
     }
 
