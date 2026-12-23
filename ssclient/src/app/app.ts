@@ -15,7 +15,6 @@ export class App implements OnInit {
   constructor(private reverbService: ReverbService) { }
 
   ngOnInit(): void {
-    this.reverbService.connect();
-    this.reverbService.listenTestChannel();
+    this.reverbService.connectToReverb();
   }
 }
