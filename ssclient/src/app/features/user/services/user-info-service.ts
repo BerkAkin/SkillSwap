@@ -19,7 +19,6 @@ export class UserInfoService {
             return;
         }
         return this.httpClient.get<IUserDataResponseModel>(API_ENDPOINTS.me.info)
-            .pipe(tap(resp => { }))
             .subscribe({
                 next: response => { this.userdata.set(response.data); console.log(this.userdata()) },
                 error: err => console.log("Error on fetching user info: ", err)
@@ -28,11 +27,7 @@ export class UserInfoService {
 
 
     updateInfo(field: string, fieldValue: string) {
-        this.httpClient.put<IUserInfoUpdateResponseModel>(API_ENDPOINTS.me.info, { type: field, value: fieldValue })
-            .subscribe({
-                next: (response) => { console.log(response) },
-                error: (error) => { console.log(error) }
-            })
+        return this.httpClient.put<IUserInfoUpdateResponseModel>(API_ENDPOINTS.me.info, { type: field, value: fieldValue })
     }
 
 }
