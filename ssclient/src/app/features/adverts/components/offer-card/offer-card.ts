@@ -3,6 +3,7 @@ import { AdvertsService } from '../../services/adverts-service';
 import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
 import { FormsModule } from '@angular/forms';
 import { UserInfoService } from '../../../user/services/user-info-service';
+import { ToastAbstractComponent } from '../../../general/components/toast-abstract-component/toast-abstract-component';
 
 @Component({
   selector: 'app-offer-card',
@@ -10,8 +11,10 @@ import { UserInfoService } from '../../../user/services/user-info-service';
   templateUrl: './offer-card.html',
   styleUrl: './offer-card.css',
 })
-export class OfferCard {
-  constructor(public advertService: AdvertsService, public userSkills: UserInfoService) { }
+export class OfferCard extends ToastAbstractComponent {
+  constructor(public advertService: AdvertsService, public userSkills: UserInfoService) {
+    super()
+  }
 
   advertId = input<string | null>(null);
   skillId: string | null = "";
@@ -23,8 +26,8 @@ export class OfferCard {
     if (!advertId || !skillId) return;
 
     this.advertService.makeOffer(advertId, skillId).subscribe({
-      next: resp => console.log(resp),
-      error: err => console.log(err)
+      next: resp => this.showSuccess(resp.message),
+      error: err => this.showFail(err.error.message),
     });
   }
 }
