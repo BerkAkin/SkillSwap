@@ -5,6 +5,7 @@ import { UserAdvertService } from '../../../services/user-advert-service';
 import { AdvertOffersWorkflowService } from '../../../services/advert-offers-workflow-service';
 import { InfoPillComponent } from '../../../../general/components/info-pill-component/info-pill-component';
 import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
+import { ToastAbstractComponent } from '../../../../general/components/toast-abstract-component/toast-abstract-component';
 
 @Component({
   selector: 'app-user-advert-list',
@@ -12,12 +13,12 @@ import { ClickableComponent } from '../../../../general/components/clickable-com
   templateUrl: './user-advert-list.html',
   styleUrl: './user-advert-list.css',
 })
-export class UserAdvertList implements OnInit {
+export class UserAdvertList extends ToastAbstractComponent implements OnInit {
   constructor(
     public userAdvertStateService: UserAdvertStateService,
     public userAdvertService: UserAdvertService,
     public advertOffersWFService: AdvertOffersWorkflowService,
-  ) { }
+  ) { super() }
 
   ngOnInit(): void {
     this.userAdvertService.loadAdverts()
@@ -50,8 +51,8 @@ export class UserAdvertList implements OnInit {
   onDeleteAdvert(id: string) {
     this.userAdvertService.deleteAdvert(id)
       .subscribe({
-        next: response => console.log(response),
-        error: err => console.log(err)
+        next: response => this.showSuccess('Advert Removed Succesfully'),
+        error: err => this.showFail(err.error.message)
       });
   }
 
