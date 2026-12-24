@@ -1,0 +1,30 @@
+@reference 'tailwindcss';
+
+.toast-container {
+    @apply flex flex-col justify-end gap-3 fixed bottom-10 right-10 w-[400px] h-[300px] overflow-hidden;
+}
+
+.toast-wrapper {
+    @apply w-full h-[50px] shrink-0 bg-white border shadow-md border-gray-300 grid grid-cols-12;
+    animation: toast-enter 0.15s ease-out;
+}
+
+.brand-letters {
+    @apply text-4xl font-bold;
+}
+
+.msg-text {
+    @apply font-semibold text-ellipsis overflow-hidden whitespace-nowrap
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
