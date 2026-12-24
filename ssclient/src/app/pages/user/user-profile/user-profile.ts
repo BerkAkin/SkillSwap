@@ -1,8 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AchievementService } from '../../../features/achievements/services/achievement-service';
 import { UserInfoService } from '../../../features/user/services/user-info-service';
-import { SettingsService } from '../../../features/settings/services/settings-service';
-import { SkillService } from '../../../features/skills/services/skill-service';
 import { UserInfo } from '../../../features/user/components/user-profile/user-info/user-info';
 import { UserSocials } from '../../../features/user/components/user-profile/user-socials/user-socials';
 import { UserSkills } from '../../../features/user/components/user-profile/user-skills/user-skills';
