@@ -6,6 +6,7 @@ import { UserAdvertStateService } from '../../../states/user-advert-state-servic
 import { OfferChatWorkflowService } from '../../../services/offer-chat-workflow-service';
 import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
 import { IUserAdvertOffersModel } from '../../../models/IUserAdvertOffersModel';
+import { ToastAbstractComponent } from '../../../../general/components/toast-abstract-component/toast-abstract-component';
 
 @Component({
   selector: 'app-user-advert-offers',
@@ -13,18 +14,20 @@ import { IUserAdvertOffersModel } from '../../../models/IUserAdvertOffersModel';
   templateUrl: './user-advert-offers.html',
   styleUrl: './user-advert-offers.css',
 })
-export class UserAdvertOffers {
+export class UserAdvertOffers extends ToastAbstractComponent {
   constructor(
     public userOfferService: UserOfferService,
     public userOfferStateService: UserOfferStateService,
     public userAdvertStateService: UserAdvertStateService,
     public offerChatWorkflowService: OfferChatWorkflowService
-  ) { }
+  ) {
+    super()
+  }
 
   onDecideOffer(decision: 'accepted' | 'rejected', id: number) {
     this.userOfferService.decideOffer(decision, id).subscribe({
-      next: (resp) => console.log(resp),
-      error: (err) => console.log(err)
+      next: resp => this.showSuccess(resp.message),
+      error: err => this.showFail(err.error.message)
     });
   }
 
