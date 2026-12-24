@@ -12,18 +12,12 @@ export class UserSkillsService {
 
     addSkill(id: string, to: 'skills' | 'wishlist') {
         const url = to === 'skills' ? `${API_ENDPOINTS.me.skills}/${id}` : `${API_ENDPOINTS.me.wishlist}/${id}`;
-        this.httpClient.post(url, null).subscribe({
-            next: (resp) => { console.log(resp) },
-            error: (err) => { console.log(err) }
-        })
+        return this.httpClient.post(url, null);
     }
 
     removeSkill(id: string, from: 'skills' | 'wishlist') {
         const url = from === 'skills' ? `${API_ENDPOINTS.me.skills}/${id}` : `${API_ENDPOINTS.me.wishlist}/${id}`;
-        this.httpClient.delete(url).subscribe({
-            next: (resp) => { console.log(resp) },
-            error: (err) => { console.log(err) }
-        })
+        return this.httpClient.delete(url);
     }
 
 }
