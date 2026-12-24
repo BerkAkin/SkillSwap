@@ -1,0 +1,15 @@
+<div class="toast-container">
+    @for (toast of toastService.toasts(); track toast.id) {
+    <div class="toast-wrapper">
+        <div class="col-span-2 border-e border-gray-200 flex justify-center items-center">
+            <h3>
+                <span class="brand-letters font-changa text-orange-500">S</span>
+                <span class="brand-letters font-changa text-sky-500">S</span>
+            </h3>
+        </div>
+        <div [ngClass]="getType(toast.type)" class="col-span-10 flex items-center px-2">
+            <p class="msg-text"> {{ toast.message }}</p>
+        </div>
+    </div>
+    }
+</div>
