@@ -14,7 +14,7 @@
 }
 
 .msg-text {
-    @apply font-semibold text-ellipsis overflow-hidden whitespace-nowrap
+    @apply text-white text-sm font-semibold text-ellipsis overflow-hidden whitespace-nowrap
 }
 
 @keyframes toast-enter {
