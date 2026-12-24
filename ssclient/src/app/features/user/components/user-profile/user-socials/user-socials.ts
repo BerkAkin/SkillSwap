@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { tap } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
 import { UserInfoService } from '../../../services/user-info-service';
 import { IUserDataResponseModel } from '../../../models/IUserDataResponseModel';
 import { API_ENDPOINTS } from '../../../../../core/constants/api-endpoints';
+import { ToastAbstractComponent } from '../../../../general/components/toast-abstract-component/toast-abstract-component';
 
 @Component({
   selector: 'app-user-socials',
@@ -13,8 +13,10 @@ import { API_ENDPOINTS } from '../../../../../core/constants/api-endpoints';
   templateUrl: './user-socials.html',
   styleUrl: './user-socials.css',
 })
-export class UserSocials {
-  constructor(public userInfoService: UserInfoService, private httpClient: HttpClient) { }
+export class UserSocials extends ToastAbstractComponent {
+  constructor(public userInfoService: UserInfoService, private httpClient: HttpClient) {
+    super();
+  }
 
   selectedSocial = signal<string | null>(null);
   selectedSocialInput = signal<string | null>(null);
@@ -32,10 +34,9 @@ export class UserSocials {
 
   updateSocial() {
     this.httpClient.put<IUserDataResponseModel>(`${API_ENDPOINTS.me.social}/${this.selectedSocial()}`, { url: this.selectedSocialInput() })
-      .pipe(tap())
       .subscribe({
-        next: (response) => { console.log(response.message) },
-        error: (err) => { console.log("An error has occured while updating the social", err) }
+        next: response => this.showSuccess(response.message),
+        error: err => this.showFail(err.error.message)
       })
   }
 }
