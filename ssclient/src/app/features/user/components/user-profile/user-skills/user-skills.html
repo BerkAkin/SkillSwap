@@ -14,7 +14,7 @@
                 }
             </select>
             <app-clickable-component
-                [properties]="{type:'button',colorScheme:'emerald',text:'+', btnFn:()=>this.userSkillService.addSkill(currentSkillSelectValue,'skills')}" />
+                [properties]="{type:'button',colorScheme:'emerald',text:'+', btnFn:onAdd.bind(this,'skill')}" />
         </div>
     </div>
     <div class="my-2 max-h-[150px] overflow-auto">
@@ -23,7 +23,7 @@
             class="me-2 my-2 py-1 ps-2 inline-block max-w-[300px] min-w-[60px] text-sm text-gray-600 border border-gray-300">
             ✦ {{skill.name}}
             <app-clickable-component class="mx-1"
-                [properties]="{type:'button',colorScheme:'red',text:'X', btnFn:()=>this.userSkillService.removeSkill(skill.id,'skills')}" />
+                [properties]="{type:'button',colorScheme:'red',text:'X', btnFn:onRemove.bind(this,'skill',skill.id)}" />
         </p>
         }
     </div>
@@ -43,7 +43,7 @@
                 }
             </select>
             <app-clickable-component
-                [properties]="{type:'button',colorScheme:'emerald',text:'+', btnFn:()=>this.userSkillService.addSkill(this.currentWishlistSelectValue,'wishlist')}" />
+                [properties]="{type:'button',colorScheme:'emerald',text:'+', btnFn:onAdd.bind(this,'wish')}" />
         </div>
     </div>
     <div class="my-2 border border-gray-300 max-h-[250px] h-[250px] overflow-auto">
@@ -72,7 +72,7 @@
                     </td>
                     <td class="text-end px-2">
                         <app-clickable-component
-                            [properties]="{type:'button',colorScheme:'red',text:'X', btnFn:()=>this.userSkillService.removeSkill(wish.id,'wishlist')}" />
+                            [properties]="{type:'button',colorScheme:'red',text:'X', btnFn:onRemove.bind(this,'wish',wish.id)}" />
                     </td>
                 </tr>
                 }
