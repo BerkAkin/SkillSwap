@@ -3,6 +3,7 @@ import { ClickableComponent } from '../../../general/components/clickable-compon
 import { FormsModule } from '@angular/forms';
 import { AdvertsService } from '../../services/adverts-service';
 import { UserInfoService } from '../../../user/services/user-info-service';
+import { ToastAbstractComponent } from '../../../general/components/toast-abstract-component/toast-abstract-component';
 
 @Component({
   selector: 'app-advert-creator',
@@ -10,20 +11,22 @@ import { UserInfoService } from '../../../user/services/user-info-service';
   templateUrl: './advert-creator.html',
   styleUrl: './advert-creator.css',
 })
-export class AdvertCreator {
+export class AdvertCreator extends ToastAbstractComponent {
 
-  constructor(public userSkills: UserInfoService, private advertService: AdvertsService) { }
+  constructor(public userSkills: UserInfoService, private advertService: AdvertsService) {
+    super();
+  }
 
   public selectedSkillId: string = "";
 
   onCreate() {
     if (!this.selectedSkillId.length) {
-      alert("Boş veri var");
+      this.showFail("No skill selection");
       return;
     }
     this.advertService.createAdvert(this.selectedSkillId).subscribe({
-      next: resp => console.log(resp),
-      error: err => console.log(err)
+      next: resp => this.showSuccess(resp.message),
+      error: err => this.showFail(err.error.message)
     })
   }
 
