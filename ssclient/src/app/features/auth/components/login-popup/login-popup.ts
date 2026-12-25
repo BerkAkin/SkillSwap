@@ -1,7 +1,8 @@
-import { Component, ElementRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth-service';
 import { ClickableComponent } from '../../../general/components/clickable-component/clickable-component';
+import { ToastAbstractComponent } from '../../../general/components/toast-abstract-component/toast-abstract-component';
 
 @Component({
   selector: 'app-login-popup',
@@ -9,9 +10,9 @@ import { ClickableComponent } from '../../../general/components/clickable-compon
   templateUrl: './login-popup.html',
   styleUrl: './login-popup.css',
 })
-export class LoginPopup {
+export class LoginPopup extends ToastAbstractComponent {
 
-  constructor(private authService: AuthService) { }
+  constructor(private authService: AuthService) { super() }
 
 
   onSubmitHandler = () => {
@@ -22,12 +23,8 @@ export class LoginPopup {
     }
 
     this.authService.login({ email, password }).subscribe({
-      next: () => {
-        console.log("Login Success");
-      },
-      error: (error) => {
-        console.log("Login error", error)
-      }
+      next: resp => this.showSuccess(resp.message),
+      error: err => this.showFail(err.error.message)
     })
   }
 
