@@ -16,19 +16,11 @@ export class UserInfoService {
     userdata = signal<IUserDataModel | null>(null);
 
     loadUserData() {
-        const token = localStorage.getItem('ss-access-token');
-
-        if (!token || this.userdata() !== null) {
-            return;
-        }
-
         return this.httpClient.get<IUserDataResponseModel>(API_ENDPOINTS.me.info)
             .pipe(tap((response) => {
                 if (response)
                     this.userdata.set(response.data);
-            }))
-            .subscribe();
-
+            }));
     }
 
 

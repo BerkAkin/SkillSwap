@@ -6,5 +6,5 @@
     <app-clickable-component
         [properties]="{type:'anchor',text:'Meetings & Offers', colorScheme:'stone', anchURL:'/user-meetings-offers'}" />
     <app-clickable-component
-        [properties]="{type:'button',text:'Logout', colorScheme:'stone', btnFn:()=>authService.logout()}" />
+        [properties]="{type:'button',text:'Logout', colorScheme:'stone', btnFn:onLogout.bind(this)}" />
 </div>
