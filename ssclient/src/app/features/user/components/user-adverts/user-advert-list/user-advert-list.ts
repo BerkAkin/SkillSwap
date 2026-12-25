@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { UserAdvertStateService } from '../../../states/user-advert-state-service';
 import { UserAdvertService } from '../../../services/user-advert-service';
@@ -13,7 +13,7 @@ import { ToastAbstractComponent } from '../../../../general/components/toast-abs
   templateUrl: './user-advert-list.html',
   styleUrl: './user-advert-list.css',
 })
-export class UserAdvertList extends ToastAbstractComponent implements OnInit {
+export class UserAdvertList extends ToastAbstractComponent implements OnInit, OnDestroy {
   constructor(
     public userAdvertStateService: UserAdvertStateService,
     public userAdvertService: UserAdvertService,
@@ -26,6 +26,10 @@ export class UserAdvertList extends ToastAbstractComponent implements OnInit {
         next: response => this.userAdvertStateService.userAdvertsResponse.set(response),
         error: err => console.log(err)
       });
+  }
+
+  ngOnDestroy(): void {
+    this.userAdvertStateService.selectedAdvertDetails.set(null);
   }
 
   onPageChange(param?: 'next') {
