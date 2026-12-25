@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import { UserOfferService } from '../../../services/user-offer-service';
 import { UserOfferStateService } from '../../../states/user-offer-state-service';
@@ -14,7 +14,7 @@ import { ToastAbstractComponent } from '../../../../general/components/toast-abs
   templateUrl: './user-advert-offers.html',
   styleUrl: './user-advert-offers.css',
 })
-export class UserAdvertOffers extends ToastAbstractComponent {
+export class UserAdvertOffers extends ToastAbstractComponent implements OnDestroy {
   constructor(
     public userOfferService: UserOfferService,
     public userOfferStateService: UserOfferStateService,
@@ -22,6 +22,11 @@ export class UserAdvertOffers extends ToastAbstractComponent {
     public offerChatWorkflowService: OfferChatWorkflowService
   ) {
     super()
+  }
+
+  ngOnDestroy(): void {
+    this.userOfferStateService.selectedOfferDetails.set(null);
+    this.userOfferStateService.offersResponse.set(null);
   }
 
   onDecideOffer(decision: 'accepted' | 'rejected', id: number) {
