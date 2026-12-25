@@ -3,7 +3,10 @@ import { environment } from "../../../environments/environment";
 export const API_ENDPOINTS = {
     auth: {
         login: `${environment.apiUrl}/login`,
-        register: `${environment.apiUrl}/register`
+        register: `${environment.apiUrl}/register`,
+        csrf: `http://localhost:8000/sanctum/csrf-cookie`,
+        logout: `${environment.apiUrl}/logout`,
+
     },
     adverts: {
         adverts: `${environment.apiUrl}/adverts`, //hem get hem post
