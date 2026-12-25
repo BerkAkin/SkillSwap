@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use App\Contracts\IAuthService;
@@ -20,11 +21,8 @@ class AuthController extends Controller
 
     public function Register(RegisterRequest $request): JsonResponse
     {
-
         $dto = RegisterDTO::fromValidated($request->validated());
-
         $result = $this->service->Register($dto);
-
         return response()->json([
             'message' => 'Register successful',
             'data' => [
@@ -37,16 +35,22 @@ class AuthController extends Controller
     public function Login(LoginRequest $request): JsonResponse
     {
         $dto = LoginDTO::fromArray($request->validated());
-        $result = $this->service->Login($dto);
+        $user = $this->service->Login($dto);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
         return response()->json([
             'message' => 'Login Successful',
-            'data' => $result['token']
         ], 200);
     }
 
-    public function Logout(Request $request, ): JsonResponse
+    public function Logout(Request $request): JsonResponse
     {
-        $this->service->Logout($request->user());
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerate();
+
         return response()->json([
             'message' => 'Logged Out!',
         ], 200);
