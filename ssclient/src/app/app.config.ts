@@ -7,7 +7,7 @@ import { MeetingTypesService } from './features/meetings/services/meeting-types-
 import { SkillService } from './features/skills/services/skill-service';
 import { AchievementService } from './features/achievements/services/achievement-service';
 import { SettingsService } from './features/settings/services/settings-service';
-import { UserInfoService } from './features/user/services/user-info-service';
+import { AuthService } from './features/auth/services/auth-service';
 
 
 export const appConfig: ApplicationConfig = {
@@ -18,14 +18,14 @@ export const appConfig: ApplicationConfig = {
       const skillService = inject(SkillService);
       const achievementsService = inject(AchievementService);
       const settingsService = inject(SettingsService);
-      const userInfoLoaderService = inject(UserInfoService);
+      const authService = inject(AuthService);
 
       meetingTypesService.loadMeetingTypes();
       skillService.loadSkills();
       achievementsService.loadAchievements();
       settingsService.loadSettings();
-      userInfoLoaderService.loadUserData();
 
+      return authService.initializeSession();
     }),
 
     provideBrowserGlobalErrorListeners(),
