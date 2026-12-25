@@ -14,71 +14,62 @@ use Illuminate\Support\Facades\Hash;
 class AuthService implements IAuthService
 {
 
-    public function __construct(){}
+    public function __construct()
+    {
+    }
 
 
-    public function Register(RegisterDTO $DTO):array{
-
-        return DB::transaction(function() use ($DTO)
-        {
+    public function Register(RegisterDTO $DTO): User
+    {
+        return DB::transaction(function () use ($DTO) {
             $user = $this->createUser($DTO);
             $this->createDefaultSettings($user);
             $this->createCredits($user);
             $this->createSocials($user);
-            $token = $user->createToken('api-token',['*',now()->addDays(1)])->plainTextToken;
-            return ['user'=> $user, 'token'=> $token];
+            return $user;
         });
     }
 
-    public function Login(LoginDTO $DTO):array{
-
-        $user = User::where('email',$DTO->email)->first();
-        if(!$user || !Hash::check($DTO->password, $user->password)){
+    public function Login(LoginDTO $DTO): User
+    {
+        $user = User::where('email', $DTO->email)->first();
+        if (!$user || !Hash::check($DTO->password, $user->password)) {
             throw new \Exception('Invalid Credentials');
         }
-
-        $token = $user->createToken('api-token',['*',now()->addDays(1)])->plainTextToken;
-
-        return [
-            'token'=> $token,
-        ];
-    }
-
-    public function Logout(User $user):void{
-        $user->currentAccessToken()->delete();
+        return $user;
     }
 
 
-
-
-
-
-    private function createUser(RegisterDTO $DTO):User{
+    private function createUser(RegisterDTO $DTO): User
+    {
         return User::create([
-            'firstname'=> $DTO->firstname,
-            'lastname'=> $DTO->lastname,
-            'email'=> $DTO->email,
-            'password'=>$DTO->password,
-            'gender'=>$DTO->gender,
-            'phone_number'=> $DTO->phoneNumber
+            'firstname' => $DTO->firstname,
+            'lastname' => $DTO->lastname,
+            'email' => $DTO->email,
+            'password' => $DTO->password,
+            'gender' => $DTO->gender,
+            'phone_number' => $DTO->phoneNumber
         ]);
     }
 
-    private function createDefaultSettings(User $user){
+    private function createDefaultSettings(User $user)
+    {
         $settings = Setting::all();
-        foreach($settings as $setting){
-            $user->settings()->attach($setting->id,['is_enabled'=>true]);
+        foreach ($settings as $setting) {
+            $user->settings()->attach($setting->id, ['is_enabled' => true]);
         }
     }
 
-    private function createCredits(User $user){
+    private function createCredits(User $user)
+    {
         $user->credits()->create();
     }
 
-    private function createSocials(User $user){
+    private function createSocials(User $user)
+    {
         $socials = Social::all();
         foreach ($socials as $social) {
-            $user->socials()->attach($social->id,['url'=>'']);
+            $user->socials()->attach($social->id, ['url' => '']);
         }
     }
 
