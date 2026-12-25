@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { UserInfoService } from '../../../features/user/services/user-info-service';
+import { Component } from '@angular/core';
 import { UserInfo } from '../../../features/user/components/user-profile/user-info/user-info';
 import { UserSocials } from '../../../features/user/components/user-profile/user-socials/user-socials';
 import { UserSkills } from '../../../features/user/components/user-profile/user-skills/user-skills';
@@ -13,11 +12,8 @@ import { UserOperations } from '../../../features/user/components/user-profile/u
   templateUrl: './user-profile.html',
   styleUrl: './user-profile.css',
 })
-export class UserProfile implements OnInit {
+export class UserProfile {
 
-  constructor(private userInfoService: UserInfoService) { }
+  constructor() { }
 
-  ngOnInit() {
-    this.userInfoService.loadUserData();
-  }
 }
