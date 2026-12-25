@@ -8,7 +8,6 @@ use App\Models\User;
 
 interface IAuthService
 {
-    public function Login(LoginDTO $DTO):array;
-    public function Register(RegisterDTO $DTO):array;
-    public function Logout(User $user):void;
+    public function Login(LoginDTO $DTO): User;
+    public function Register(RegisterDTO $DTO): User;
 }
