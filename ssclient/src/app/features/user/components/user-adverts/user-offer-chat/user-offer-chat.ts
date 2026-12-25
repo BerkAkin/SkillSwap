@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
 import { ChatBubble } from '../../../../general/components/chat-bubble/chat-bubble';
@@ -14,13 +14,19 @@ import { NgClass } from '@angular/common';
   templateUrl: './user-offer-chat.html',
   styleUrl: './user-offer-chat.css',
 })
-export class UserOfferChat {
 
+
+export class UserOfferChat implements OnDestroy {
   constructor(
     public userChatService: UserChatService,
     public userChatStateService: UserChatStateService,
     public userOfferStateService: UserOfferStateService,
   ) { }
+
+  ngOnDestroy(): void {
+    this.userChatStateService.chat.set(null);
+  }
+
 
   messageContainerElement: ElementRef<HTMLDivElement> | undefined;
   userMessage: string = '';
@@ -45,6 +51,7 @@ export class UserOfferChat {
     }
   }
 
+
   onScroll() {
     if (!this.messageContainerElement) return;
 
@@ -55,6 +62,7 @@ export class UserOfferChat {
       this.userChatService.getMessages(nextPage);
     }
   }
+
 
   onSendMessage() {
     if (this.userMessage.trim() === "") return;
