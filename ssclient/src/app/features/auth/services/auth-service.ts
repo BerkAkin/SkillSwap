@@ -6,21 +6,24 @@ import { ILoginResponse } from '../models/ILoginResponse';
 import { IRegisterRequest } from '../models/IRegisterRequest';
 import { IRegisterResponse } from '../models/IRegisterResponse';
 import { API_ENDPOINTS } from '../../../core/constants/api-endpoints';
+import { UserInfoService } from '../../user/services/user-info-service';
 
 
 @Injectable({ providedIn: 'root' })
+
 export class AuthService {
+
+    constructor(private http: HttpClient, private userInfoService: UserInfoService) { }
 
     private authenticated = signal<boolean>(!!localStorage.getItem('ss-access-token'));
     public isAuthenticated = this.authenticated.asReadonly();
-
-    constructor(private http: HttpClient) { }
 
     login(data: ILoginRequest): Observable<ILoginResponse> {
         return this.http.post<ILoginResponse>(API_ENDPOINTS.auth.login, data).pipe(
             tap((response: ILoginResponse) => {
                 localStorage.setItem('ss-access-token', response.data);
                 this.authenticated.set(true);
+                this.userInfoService.loadUserData();
             })
         )
     }
@@ -32,5 +35,6 @@ export class AuthService {
     logout() {
         localStorage.removeItem('ss-access-token');
         this.authenticated.set(false);
+        this.userInfoService.userdata.set(null);
     }
 }
