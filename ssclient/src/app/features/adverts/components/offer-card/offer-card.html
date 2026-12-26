@@ -1,13 +1,13 @@
-<div class=" p-2 shadow-xs border border-gray-300 bg-white w-[200px] z-99 grid grid-cols-12">
-    <div class="col-span-7">
-        <select class="select-b" id="OfferSkillSelector" name="OfferSkillSelector" [(ngModel)]="skillId">
+<div class="p-2 card-design w-[200px] z-99 grid grid-cols-12">
+    <div class="col-span-8 flex justify-center items-center">
+        <select class="select-box" id="OfferSkillSelector" name="OfferSkillSelector" [(ngModel)]="skillId">
             <option selected value="">Skill...</option>
             @for(skill of userSkills.userdata()?.skills;track skill.id ){
             <option [value]="skill.id">{{skill.name}}</option>
             }
         </select>
     </div>
-    <div class="col-span-5">
+    <div class="col-span-4 flex justify-center items-center">
         <app-clickable-component
             [properties]="{type:'button',text:'Offer', colorScheme:'orange', btnFn:makeOffer.bind(this)}" />
     </div>

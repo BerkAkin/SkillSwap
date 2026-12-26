@@ -15,15 +15,85 @@ body {
     background-color: rgb(255, 255, 255);
 }
 
-.font-changa {
+@utility font-changa {
     font-family: 'ssChanga', sans-serif;
 }
 
-.font-rubik {
+@utility font-rubik {
     font-family: 'ssRubik', sans-serif;
 }
 
-.miniInputs {
-    @apply px-2 text-base w-full text-gray-600 mb-4 border border-gray-400 bg-white focus:outline-none;
-    height: 30px;
+.mini-inputs {
+    @apply px-2 text-sm w-full text-gray-600 mb-4 border border-gray-300 bg-white focus:outline-none outline-none h-[30px];
+}
+
+.select-box {
+    @apply h-[30px] max-w-[200px] w-[100px] text-sm ps-1 text-gray-600 border bg-white border-gray-300 focus:outline-none font-semibold;
+}
+
+
+.img-card-design {
+    @apply border border-gray-300 flex items-center justify-center;
+}
+
+.card-design {
+    @apply border border-gray-300 bg-white shadow-xs;
+}
+
+.card-design-hover:hover {
+    transition: all ease 0.2s;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+@utility default-changa-text {
+    @apply font-changa whitespace-nowrap text-ellipsis overflow-hidden font-bold;
+}
+
+@utility default-text {
+    @apply font-rubik whitespace-nowrap text-ellipsis overflow-hidden;
+}
+
+@utility larger-texts {
+    @apply text-gray-700 font-medium default-text;
+}
+
+.section-title {
+    @apply text-2xl larger-texts;
+}
+
+.header-text {
+    @apply larger-texts text-xl;
+}
+
+.description-text {
+    @apply text-sm text-gray-600 default-text;
+}
+
+.sub-info-text {
+    @apply text-xs text-gray-500 default-text;
+}
+
+.c-label {
+    @apply text-sm text-gray-700 font-bold;
+}
+
+.brand-orange {
+    @apply text-orange-500 default-changa-text;
+}
+
+.brand-sky {
+    @apply text-sky-500 default-changa-text;
+}
+
+.error-message {
+    @apply text-xs text-red-600;
+}
+
+.fcc {
+    @apply flex justify-center items-center;
+}
+
+.no-data-card {
+    @apply text-center py-6 border border-dashed border-gray-300 bg-white shadow-xs;
 }

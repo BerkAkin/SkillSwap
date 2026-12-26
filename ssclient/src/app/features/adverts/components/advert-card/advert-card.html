@@ -1,23 +1,23 @@
-<div class="border border-gray-300 shadow-xs bg-white card max-h-[80px] h-[80px] min-h-[80px] p-1 relative">
+<div class="card-design card max-h-[80px] h-[80px] min-h-[80px] p-1 relative">
     <div class="col-span-2 grid grid-cols-12">
         <div class="col-span-2 border border-gray-300 m-1"></div>
         <div class="col-span-10 px-2">
             <div class="flex justify-between">
-                <p class="text-gray-700 font-medium font-rubik whitespace-nowrap text-ellipsis overflow-hidden">
+                <p class="header-text">
                     {{data()?.skill?.name}}
                 </p>
-                <small class="text-gray-500 font-rubik text-xs">
+                <small class="sub-info-text">
                     {{data()?.created_at |date:'dd.MM.yyyy'}}
                 </small>
             </div>
-            <p class="text-sm text-gray-600 font-rubik text-ellipsis whitespace-nowrap overflow-hidden">
+            <p class="description-text">
                 {{data()?.skill?.description}}
             </p>
         </div>
     </div>
     <div class="grid grid-cols-12">
         <div class="col-span-8 px-2">
-            <p class="text-gray-700 font-semibold">
+            <p class="sub-info-text">
                 {{data()?.user?.name}}
             </p>
         </div>

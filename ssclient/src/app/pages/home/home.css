@@ -1,0 +1,5 @@
+@reference 'tailwindcss';
+
+.divider-section {
+    @apply flex flex-col min-h-[400px]
+}

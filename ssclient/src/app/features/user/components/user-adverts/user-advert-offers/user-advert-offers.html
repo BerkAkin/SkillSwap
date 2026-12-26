@@ -1,38 +1,38 @@
 <div class="min-h-[600px] flex flex-col">
 
     <div class="h-10 shrink-0 items-center justify-start">
-        <p class="text-gray-700 text-xl font-rubik font-semibold">
+        <p class="header-text">
             Selected Advert
         </p>
     </div>
 
     <div class="flex-1">
-        <div class="h-27 shrink-0 bg-white shadow-xs">
+        <div class="h-27 shrink-0 ">
             @if (this.userAdvertStateService.selectedAdvertDetails()) {
-            <div class="grid grid-cols-12 h-full text-sm  border border-gray-300 p-3">
+            <div class="grid grid-cols-12 h-full p-3 card-design">
 
                 <div class="col-span-6 flex items-center gap-1">
-                    <span class="text-gray-400">Status:</span>
-                    <p class="text-gray-700 font-semibold">
+                    <span class="c-label">Status:</span>
+                    <p class="description-text">
                         {{this.userAdvertStateService.selectedAdvertDetails()?.status}}</p>
                 </div>
 
                 <div class="col-span-6 flex items-center justify-end">
-                    <span class="text-gray-400 font-normal ">
+                    <span class="sub-info-text">
                         {{ this.userAdvertStateService.selectedAdvertDetails()!.created_at | date:'dd.MM.yyyy' }}
                     </span>
                 </div>
 
                 <div class="col-span-12 flex items-center gap-1">
-                    <span class="text-gray-400">Advert:</span>
-                    <span class="text-gray-700 font-semibold">
+                    <span class="c-label">Advert:</span>
+                    <span class="description-text">
                         {{ this.userAdvertStateService.selectedAdvertDetails()!.skill.name }}
                     </span>
                 </div>
 
                 <div class="col-span-12 flex items-center gap-1 min-w-0">
-                    <span class="text-gray-400 shrink-0">Description:</span>
-                    <span class="text-gray-700 font-semibold truncate">
+                    <span class="c-label shrink-0">Description:</span>
+                    <span class="description-text truncate">
                         {{ this.userAdvertStateService.selectedAdvertDetails()!.skill.description }}
                     </span>
                 </div>
@@ -40,8 +40,8 @@
             </div>
             }
             @else {
-            <div class="h-full flex items-center justify-center border border-gray-300 border-dashed">
-                <p class="text-gray-400 p-2 text-sm">
+            <div class="h-full fcc no-data-card">
+                <p class="description-text p-2">
                     Select an advert to see details
                 </p>
             </div>
@@ -50,48 +50,42 @@
 
         <div class="h-10 shrink-0 grid grid-cols-12 mt-2">
             <div class="col-span-8 flex items-center">
-                <p class="text-gray-700 font-rubik font-semibold">
+                <p class="header-text">
                     Offers
                 </p>
             </div>
 
             @if (this.userOfferStateService.offersResponse(); as response) {
-            <div class="col-span-4 flex items-center justify-end space-x-1 font-rubik font-semibold ">
-                <button class="page-button" (click)="this.userOfferService.previousPage()"
-                    [disabled]="response.data.current_page <= 1">
-                    🡰
-                </button>
-
-                <p class="text-gray-700   text-sm">
+            <div class="col-span-4 flex items-center justify-end space-x-1">
+                <app-clickable-component
+                    [properties]="{text:'🡰', type:'button',colorScheme:'stone', btnFn:onPrevPage.bind(this)}" />
+                <p class="description-text">
                     {{ response.data.current_page }}/{{ response.data.last_page }}
                 </p>
-
-                <button class="page-button" (click)="this.userOfferService.nextPage()"
-                    [disabled]="response.data.current_page >= response.data.last_page">
-                    🡲
-                </button>
+                <app-clickable-component
+                    [properties]="{text:'🡲', type:'button',colorScheme:'stone', btnFn:onNextPage.bind(this)}" />
             </div>
             }
         </div>
 
-        <div class="info-bar">
-            <div class="col-span-3 col-def">
-                <p class="text-gray-700  font-semibold">
+        <div class="info-bar card-design">
+            <div class="col-span-3 fcc">
+                <p class="description-text">
                     Skill
                 </p>
             </div>
-            <div class="col-span-3 col-def">
-                <p class="text-gray-700  font-semibold">
+            <div class="col-span-3 fcc">
+                <p class="description-text">
                     User
                 </p>
             </div>
-            <div class="col-span-3 col-def">
-                <p class="text-gray-700  font-semibold">
+            <div class="col-span-3 fcc">
+                <p class="description-text">
                     Status
                 </p>
             </div>
-            <div class="col-span-3 col-def">
-                <p class="text-gray-700  font-semibold">
+            <div class="col-span-3 fcc">
+                <p class="description-text">
                     Decision
                 </p>
             </div>
@@ -102,27 +96,27 @@
             @if (this.userOfferStateService.offersResponse(); as response) {
 
             @for (offer of response.data.data; track offer.id) {
-            <div class="line-wrapper">
+            <div class="line-wrapper card-design">
 
-                <div class="col-span-3 col-def">
-                    <p class="text-xs text-gray-700 whitespace-nowrap overflow-hidden text-ellipsis">
+                <div class="col-span-3 fcc">
+                    <p class="description-text px-2">
                         {{ offer.offer_skill.name }}
                     </p>
                 </div>
 
-                <div class="col-span-3 col-def">
-                    <p class="text-xs text-gray-700 ">
+                <div class="col-span-3 fcc">
+                    <p class="description-text px-2">
                         {{ offer.offer_user.username }}
                     </p>
                 </div>
 
-                <div class="col-span-3 col-def">
+                <div class="col-span-3 fcc">
                     <p [ngClass]="offer.status==='accepted'?  'text-orange-500': offer.status==='scheduled'? 'text-sky-500':'text-red-500'"
-                        class="text-xs text-gray-700 ">
+                        class="description-text px-2">
                         {{ offer.status }}
                     </p>
                 </div>
-                <div class="col-span-3 col-def text-xs flex justify-center space-x-1 items-center">
+                <div class="col-span-3 fcc text-xs flex justify-center space-x-1 items-center">
                     @if(offer.status==='pending'){
                     <app-clickable-component
                         [properties]="{type:'button',text:'✓',colorScheme:'emerald', btnType:'button', btnFn:()=>onDecideOffer('accepted',offer.id)}" />
@@ -145,16 +139,16 @@
             }
 
             @if (response.data.data.length === 0) {
-            <div class="text-center py-6 border border-gray-300 border-dashed">
-                <p class="text-gray-400  text-sm ">
+            <div class="no-data-card">
+                <p class="description-text">
                     No offers found for this advert
                 </p>
             </div>
             }
             }
             @else {
-            <div class="text-center py-6 border border-gray-300 border-dashed">
-                <p class="text-gray-400  text-sm">
+            <div class="no-data-card">
+                <p class="description-text">
                     Select an advert to see offers
                 </p>
             </div>

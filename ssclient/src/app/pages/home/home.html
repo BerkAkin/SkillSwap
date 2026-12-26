@@ -9,7 +9,7 @@
         imagePath="/assets/images/img.png" />
 </div>
 
-<div class="flex flex-col justify-start min-h-[400px]">
+<div class="justify-start divider-section">
     <app-info-section header="& Connect">
         @for (card of cards; track $index) {
         <app-info-card [data]="card" />
@@ -26,7 +26,7 @@
         imagePath="/assets/images/ss.png" />
 </div>
 
-<div class="flex flex-col justify-end min-h-[400px]">
+<div class="justify-end divider-section">
     <app-info-section header="Experiences">
         @for (comment of comments; track $index) {
         <app-comment-card [data]="comment" />

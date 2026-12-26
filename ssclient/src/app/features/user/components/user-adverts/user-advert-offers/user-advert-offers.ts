@@ -39,4 +39,13 @@ export class UserAdvertOffers extends ToastAbstractComponent implements OnDestro
   onShowChat(offer: IUserAdvertOffersModel) {
     this.offerChatWorkflowService.workflow(offer);
   }
+
+  onNextPage() {
+    this.userOfferService.nextPage();
+  }
+
+  onPrevPage() {
+    this.userOfferService.previousPage();
+  }
+
 }

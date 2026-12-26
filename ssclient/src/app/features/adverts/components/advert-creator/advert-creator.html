@@ -1,19 +1,17 @@
 <div>
-    <div class="bg-white border border-gray-300 shadow-xs p-3">
+    <div class="card-design p-3">
         <div>
-            <p class="text-xl font-rubik font-semibold text-gray-700">
+            <p class="header-text">
                 Create a Swap !
             </p>
-            <p class="text-sm text-gray-400">
+            <p class="description-text">
                 Select a skill to swap
             </p>
         </div>
         <div class="grid grid-cols-12">
             <div class="col-span-8 flex items-center">
                 <select [(ngModel)]="selectedSkillId" name="skillId" id="skillId" class="skill-selector">
-
                     <option value="">Select skill...</option>
-
                     @if(userSkills.userdata()?.skills; as skills) {
                     @for(skill of skills; track skill.id) {
                     <option [value]="skill.id">

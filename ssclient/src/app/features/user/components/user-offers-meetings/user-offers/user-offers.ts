@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { ClickableComponent } from '../../../../general/components/clickable-component/clickable-component';
 import { OffersService } from '../../../../../pages/services/offers-service';
@@ -13,7 +13,7 @@ import { UserOfferChat } from '../../user-adverts/user-offer-chat/user-offer-cha
   templateUrl: './user-offers.html',
   styleUrl: './user-offers.css',
 })
-export class UserOffers implements OnInit {
+export class UserOffers implements OnInit, OnDestroy {
   constructor(
     public OfferService: OffersService,
     public OfferStateService: OffersStateService,
@@ -25,6 +25,9 @@ export class UserOffers implements OnInit {
         next: resp => { this.OfferStateService.myOffers.set(resp); console.log(resp) },
         error: err => console.log(err),
       });
+  }
+  ngOnDestroy(): void {
+    this.OfferStateService.myOffers.set(null);
   }
 
   onCancel(id: number) {

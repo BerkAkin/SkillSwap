@@ -1,8 +1,8 @@
-<div class="my-4 w-full overflow-x-auto border border-gray-300 bg-white shadow-xs">
+<div class="my-4 w-full overflow-x-auto card-design">
 
   <table class="w-full min-w-[750px] text-left border-collapse">
     <thead>
-      <tr class="bg-gray-50 border-b border-gray-300 text-gray-700 font-rubik">
+      <tr class="bg-gray-50 border-b border-gray-300 description-text">
         <th class="p-4 w-16"> </th>
         <th class="p-4">Skill</th>
         <th class="p-4">Description</th>
@@ -17,33 +17,33 @@
       @for (advert of data(); track advert.id) {
       <tr class="group hover:bg-gray-50/80">
 
-        <td class="px-4 py-3">
-          <div class="size-10 border border-gray-300 flex items-center justify-center">
+        <td class="cs-table-row">
+          <div class="size-10 img-card-design">
           </div>
         </td>
-        <td class="px-4 py-3">
-          <p class="text-gray-700 text-sm whitespace-nowrap text-ellipsis overflow-hidden">
+        <td class="cs-table-row">
+          <p class="description-text">
             {{ advert.skill.name }}
           </p>
         </td>
-        <td class="px-4 py-3 max-w-[280px]">
-          <p class="text-gray-700 text-sm whitespace-nowrap text-ellipsis overflow-hidden">
+        <td class="cs-table-row max-w-[280px]">
+          <p class="description-text">
             {{ advert.skill.description }}
           </p>
         </td>
-        <td class="px-4 py-3">
+        <td class="cs-table-row">
           <div class="flex items-center gap-2">
-            <span class="text-sm  text-gray-700 whitespace-nowrap text-ellipsis overflow-hidden">
+            <span class="description-text">
               {{ advert.user.name }}
             </span>
           </div>
         </td>
-        <td class="px-4 py-3">
-          <span class="text-sm  text-gray-700 whitespace-nowrap text-ellipsis overflow-hidden">
+        <td class="cs-table-row">
+          <span class="description-text">
             {{ advert.created_at| date:'dd.MM.yyy'}}
           </span>
         </td>
-        <td class="px-4 py-3 text-end flex justify-end">
+        <td class="cs-table-row text-end flex justify-end">
           <app-offer-card [advertId]="advert.id" />
         </td>
       </tr>
@@ -52,10 +52,10 @@
       @empty {
       <tr>
         <td colspan="5" class="py-12 text-center">
-          <p class="text-sm font-medium text-gray-600">
+          <p class="description-text">
             No adverts found.
           </p>
-          <p class="text-xs text-gray-400 mt-1">
+          <p class="description-text mt-1">
             There are currently no available adverts.
           </p>
         </td>

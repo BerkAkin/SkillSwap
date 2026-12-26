@@ -2,17 +2,15 @@
     <div class="border border-gray-300 min-h-[200px] mb-2"></div>
 </div>
 <div class="space-y-3">
-    <p class="text-gray-700 font-semibold text-xl font-rubik">Information
-        <span class="text-gray-400 border-b border-gray-300 text-base mx-1 font-normal"> Click to edit</span>
+    <p class="header-text">Information
+        <span class="sub-info-text"> Click to edit</span>
     </p>
     <div class="space-y-1">
         @for(field of editableFields; track field.key)
         {
         @if(selectedField()===field.key){
         <div>
-            <span class="info-hover">
-                {{ field.label }}:
-            </span>
+            <span class="c-label">{{ field.label }}:</span>
             <input [(ngModel)]="selectedFieldValue"
                 class="px-2 border border-gray-300 text-sm text-gray-600 font-normal focus:outline-none max-w-[40%] mx-2">
             <app-clickable-component
@@ -21,11 +19,8 @@
         }
         @else {
         <div>
-            <span class="info-hover" (click)="this.editField(field.key)">
-                {{ field.label }}:
-            </span>
-            <span class="text-gray-600 font-normal text-sm mx-2">
-                {{this.userInfoService.userdata()?.[field.key]}}</span>
+            <label class="c-label" (click)="this.editField(field.key)">{{ field.label }}:</label>
+            <span class="description-text ms-1">{{ this.userInfoService.userdata()?.[field.key]}}</span>
         </div>
         }
         }
@@ -33,32 +28,28 @@
 
     <div class="space-y-1">
         <div>
-            <p class="text-gray-700 font-semibold">Gender:
-                <span class="text-gray-600 font-normal text-sm">
-                    {{this.userInfoService.userdata()?.gender}}
-                </span>
-            </p>
+            <label class="c-label">Gender:</label>
+            <span class="description-text">
+                {{this.userInfoService.userdata()?.gender}}
+            </span>
         </div>
         <div>
-            <p class="text-gray-700 font-semibold">Join:
-                <span class="text-gray-600 font-normal text-sm">
-                    {{this.userInfoService.userdata()?.register_date}}
-                </span>
-            </p>
+            <label class="c-label">Join:</label>
+            <span class="description-text">
+                {{this.userInfoService.userdata()?.register_date}}
+            </span>
         </div>
         <div>
-            <p class="text-gray-700 font-semibold">Role:
-                <span class="text-gray-600 font-normal text-sm">
-                    {{this.userInfoService.userdata()?.role}}
-                </span>
-            </p>
+            <label class="c-label">Role:</label>
+            <span class="description-text">
+                {{this.userInfoService.userdata()?.role}}
+            </span>
         </div>
         <div>
-            <p class="text-gray-700 font-semibold">Active:
-                <span class="text-gray-600 font-normal text-sm">
-                    {{this.userInfoService.userdata()?.isActive}}
-                </span>
-            </p>
+            <label class="c-label">Active:</label>
+            <span class="description-text">
+                {{this.userInfoService.userdata()?.isActive}}
+            </span>
         </div>
     </div>
 </div>

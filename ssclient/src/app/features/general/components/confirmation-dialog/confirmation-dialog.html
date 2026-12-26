@@ -1,8 +1,9 @@
 <div class="space-y-3 mt-4">
     <div>
-        <p class="text-gray-500">{{this.description()}}</p>
+        <p class="description-text">{{this.description()}}</p>
     </div>
     <div class="flex justify-end">
-        <button class="btn" (click)="confirmAction()">Confirm</button>
+        <app-clickable-component
+            [properties]="{text:'Confirm',colorScheme:'emerald',type:'button',btnFn:confirmAction.bind(this)}" />
     </div>
 </div>

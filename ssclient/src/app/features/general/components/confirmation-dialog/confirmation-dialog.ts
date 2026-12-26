@@ -1,8 +1,9 @@
 import { Component, input, signal } from '@angular/core';
+import { ClickableComponent } from '../clickable-component/clickable-component';
 
 @Component({
   selector: 'app-confirmation-dialog',
-  imports: [],
+  imports: [ClickableComponent],
   templateUrl: './confirmation-dialog.html',
   styleUrl: './confirmation-dialog.css',
 })
